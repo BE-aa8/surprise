@@ -18,12 +18,13 @@ export class Clock {
     this._timer = 0;
     this._raf = 0;
   }
-  start(fromStep = 0) {
+  /** Start counting at `fromStep`; that step sounds at audio time `at` (default: right away). */
+  start(fromStep = 0, at) {
     const ac = audio(); if (!ac) return;
     this.stop();
     this.running = true;
     this.step = fromStep;
-    this.next = ac.currentTime + 0.08;
+    this.next = at ?? ac.currentTime + 0.08;
     const tick = () => {
       while (this.next < ac.currentTime + 0.12) {
         const sw = this.swing ? this.swing(this.step) : 0;

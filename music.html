@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Practice Room · Music Tools</title>
-  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine and ear trainer." />
+  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine, ear trainer, looper, sight-reading trainer and song sketchpad." />
   <meta name="theme-color" content="#0b0820" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,9 +28,12 @@
       <a role="tab" href="#metronome" data-tab="metronome"><i>⏱️</i>Metronome</a>
       <a role="tab" href="#tuner" data-tab="tuner"><i>🎤</i>Tuner</a>
       <a role="tab" href="#explorer" data-tab="explorer"><i>🎹</i>Chords &amp; Scales</a>
-      <a role="tab" href="#progression" data-tab="progression"><i>🎼</i>Progressions</a>
+      <a role="tab" href="#progression" data-tab="progression"><i>🎶</i>Progressions</a>
       <a role="tab" href="#drums" data-tab="drums"><i>🥁</i>Drum Machine</a>
       <a role="tab" href="#ear" data-tab="ear"><i>👂</i>Ear Trainer</a>
+      <a role="tab" href="#looper" data-tab="looper"><i>🔁</i>Looper</a>
+      <a role="tab" href="#sight" data-tab="sight"><i>🎼</i>Sight Reading</a>
+      <a role="tab" href="#song" data-tab="song"><i>📝</i>Song Sketchpad</a>
     </nav>
   </header>
 
@@ -180,6 +183,7 @@
             <option value="arp">✨ Arpeggio</option>
             <option value="ballad">🌙 Ballad</option>
             <option value="swing">🎷 Swing comp</option>
+            <option value="pulse">💓 Eighth pulse</option>
           </select>
           <select id="pr-beats" class="btn" aria-label="Beats per chord">
             <option value="2">2 beats / chord</option>
@@ -250,6 +254,163 @@
           <h3>All-time accuracy</h3>
           <div id="ear-stats"></div>
           <button class="btn small" id="ear-reset">Reset stats</button>
+        </div>
+      </div>
+    </section>
+    <!-- ================= LOOPER ================= -->
+    <section class="tool" id="tool-looper" role="tabpanel" data-tool="looper" hidden>
+      <div class="panel">
+        <div class="row-center wrap">
+          <button class="btn primary big" id="lp-play">▶ Play</button>
+          <label class="slider">tempo <input type="range" id="lp-bpm" min="50" max="180" /> <b id="lp-bpm-label"></b></label>
+          <label class="field inline">Loop
+            <select id="lp-bars"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option></select>
+          </label>
+          <label class="field inline">Quantise
+            <select id="lp-quant"><option value="0">off</option><option value="2">1/8 notes</option><option value="4">1/16 notes</option></select>
+          </label>
+          <label class="check"><input type="checkbox" id="lp-click" /> click</label>
+          <label class="check"><input type="checkbox" id="lp-countin" /> count-in</label>
+        </div>
+        <p class="muted small center" id="lp-lock"></p>
+        <div class="lp-body">
+          <canvas id="lp-ring" aria-label="Loop position"></canvas>
+          <div class="lp-tracks" id="lp-tracks"></div>
+        </div>
+        <div class="lp-surface">
+          <div class="seg" id="lp-insts" aria-label="Instrument"></div>
+          <div class="piano-wrap"><div id="lp-piano"></div></div>
+          <div class="lp-pads" id="lp-pads" hidden></div>
+          <div class="lp-mic" id="lp-mic" hidden>
+            <button class="btn" id="lp-mic-on">🎤 Turn on the mic</button>
+            <div class="lp-meter"><i id="lp-level"></i></div>
+            <label class="slider">latency nudge <input type="range" id="lp-lat" min="-100" max="200" step="5" /> <b id="lp-lat-label"></b></label>
+            <p class="muted small">Sing, clap, or play anything. Your first take is exactly one loop long, and pressing ● again layers more on top. Use headphones so the loop doesn't record itself. If your takes land late or early, nudge the latency.</p>
+          </div>
+        </div>
+        <p class="muted small center">Pick a track, choose an instrument, then press <b>●</b> (or <kbd>R</kbd>). Play the keys with <kbd>A</kbd>–<kbd>;</kbd> (<kbd>Z</kbd>/<kbd>X</kbd> change octave), drum pads with <kbd>1</kbd>–<kbd>8</kbd>, and <kbd>Space</kbd> plays or stops. Instrument tracks are saved; mic audio lasts until you leave the page.</p>
+        <div class="row-center wrap">
+          <button class="btn" id="lp-export">⬇ Save 2 loops as audio</button>
+          <button class="btn" id="lp-clearall">🧹 Clear all</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SIGHT READING ================= -->
+    <section class="tool" id="tool-sight" role="tabpanel" data-tool="sight" hidden>
+      <div class="tool-grid sight">
+        <div class="panel">
+          <div class="seg" id="sr-mode">
+            <button data-mode="practice">Practice</button>
+            <button data-mode="challenge">60-second challenge</button>
+          </div>
+          <div class="sr-status"><span id="sr-timer"></span><span id="sr-score"></span></div>
+          <div class="sr-staff"><svg id="sr-svg" role="img" aria-label="Music staff with notes to name"></svg></div>
+          <p class="sr-feedback" id="sr-feedback">Name the highlighted note.</p>
+          <div class="sr-letters" id="sr-letters"></div>
+          <div class="piano-wrap"><div id="sr-piano"></div></div>
+          <div class="row-center wrap">
+            <button class="btn" id="sr-mic">🎤 Answer by playing</button>
+            <span class="muted small" id="sr-heard"></span>
+            <button class="btn small" id="sr-hint">💡 Hint</button>
+            <button class="btn small" id="sr-skip">New row ⟶</button>
+          </div>
+          <p class="muted small center">Type the letter (<kbd>A</kbd>–<kbd>G</kbd>), click it, press the piano key, or play the note on a real instrument. Letters check the note's name, while the piano and mic also check the sharp or flat.</p>
+        </div>
+        <div class="panel">
+          <h3>Settings</h3>
+          <label class="field">Clef
+            <select id="sr-clef"><option value="treble">Treble clef</option><option value="bass">Bass clef</option><option value="grand">Grand staff (both)</option></select>
+          </label>
+          <label class="field">Key signature <select id="sr-key"></select></label>
+          <div class="sr-checks">
+            <label class="check"><input type="checkbox" id="sr-ledger" /> Ledger lines</label>
+            <label class="check"><input type="checkbox" id="sr-acc" /> Accidentals</label>
+            <label class="check"><input type="checkbox" id="sr-octave" /> Exact octave</label>
+            <label class="check"><input type="checkbox" id="sr-sound" /> Play notes</label>
+          </div>
+          <h3>Remember</h3>
+          <p class="small muted sr-mnem" id="sr-mnemonic"></p>
+          <h3>Notes to work on</h3>
+          <div id="sr-weak"></div>
+          <p class="sr-best">🏆 Best 60-second score with these settings: <b id="sr-best">–</b></p>
+          <button class="btn small" id="sr-reset">Reset stats</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SONG SKETCHPAD ================= -->
+    <section class="tool" id="tool-song" role="tabpanel" data-tool="song" hidden>
+      <div class="panel sg-head">
+        <div class="sg-row">
+          <label class="field inline">📚 <select id="sg-lib" aria-label="Your songs"></select></label>
+          <button class="btn small" id="sg-new">＋ New</button>
+          <button class="btn small" id="sg-dup">Duplicate</button>
+          <button class="btn small" id="sg-demo">Load demo</button>
+          <button class="btn small" id="sg-del">🗑 Delete</button>
+        </div>
+        <input id="sg-title" class="sg-title" type="text" maxlength="80" aria-label="Song title" placeholder="Song title" />
+        <div class="sg-row">
+          <label class="field inline">Key <select id="sg-key"></select></label>
+          <label class="field inline"><select id="sg-mode"><option value="major">major</option><option value="minor">minor</option></select></label>
+          <label class="slider">tempo <input type="range" id="sg-bpm" min="60" max="180" /> <b id="sg-bpm-label"></b></label>
+          <span class="muted small" id="sg-len"></span>
+        </div>
+        <p class="mini-head">Arrangement: drag (or use ‹ ›) to reorder, double-click a part to play from there</p>
+        <div class="sg-arr" id="sg-arr"></div>
+        <div class="sg-row">
+          <button class="btn primary big" id="sg-play">▶ Play song</button>
+          <button class="btn" id="sg-from">▶ From selected part</button>
+          <label class="check"><input type="checkbox" id="sg-loop" /> loop</label>
+          <select class="btn" id="sg-add" aria-label="Add to arrangement"></select>
+        </div>
+        <div class="sg-np" id="sg-np">
+          <div class="sg-np-top"><b id="sg-np-sec">Ready</b><span id="sg-np-bar"></span></div>
+          <div class="sg-np-chord"><strong id="sg-np-chord">♪</strong><span id="sg-np-next">Press play to hear your song</span></div>
+          <div class="sg-np-lyrics" id="sg-np-lyrics"></div>
+          <div class="sg-np-track"><i id="sg-np-prog"></i></div>
+        </div>
+      </div>
+
+      <div class="tool-grid song">
+        <div class="panel sg-editor" id="sg-editor">
+          <div class="sg-row">
+            <input id="sg-sec-name" class="sg-sec-name" type="text" maxlength="30" aria-label="Section name" />
+            <span class="muted small" id="sg-sec-info"></span>
+          </div>
+          <p class="mini-head">Chords: click to hear, click the length to change it, drag to reorder</p>
+          <div class="sg-chords" id="sg-sec-chords"></div>
+          <p class="mini-head">Add from the key</p>
+          <div class="sg-palette" id="sg-sec-palette"></div>
+          <div class="sg-row">
+            <span class="muted small">or any chord:</span>
+            <select id="sg-custom-root" class="btn small" aria-label="Chord root"></select>
+            <select id="sg-custom-type" class="btn small" aria-label="Chord type"></select>
+            <button class="btn small" id="sg-custom-add">＋ Add</button>
+          </div>
+          <div class="sg-row">
+            <label class="field inline">Feel <select id="sg-sec-style"></select></label>
+            <label class="field inline">Drums <select id="sg-sec-groove"></select></label>
+            <label class="field inline">Repeat <select id="sg-sec-reps"><option value="1">×1</option><option value="2">×2</option><option value="3">×3</option><option value="4">×4</option></select></label>
+            <label class="check"><input type="checkbox" id="sg-sec-bass" /> bass</label>
+          </div>
+          <div class="sg-row">
+            <button class="btn" id="sg-sec-play">🔁 Loop this section</button>
+            <button class="btn small" id="sg-sec-dup">Duplicate section</button>
+            <button class="btn small" id="sg-sec-del">Delete section</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Lyrics &amp; notes</h3>
+          <textarea id="sg-sec-lyrics" class="sg-lyrics" rows="9" placeholder="Write this section's lyrics here, one line per line. They scroll by while the song plays."></textarea>
+          <h3>Share &amp; export</h3>
+          <div class="row-center wrap">
+            <button class="btn small" id="sg-share">🔗 Copy share link</button>
+            <button class="btn small" id="sg-copy">📋 Copy chord chart</button>
+            <button class="btn small" id="sg-download">⬇ Download .txt</button>
+            <button class="btn small" id="sg-import">🎶 Import from Progressions</button>
+          </div>
+          <p class="muted small">Songs are saved in this browser. A share link carries the whole song (chords, feel and lyrics), so anyone who opens it gets their own copy.</p>
         </div>
       </div>
     </section>

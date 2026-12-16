@@ -1,26 +1,12 @@
 // Chord progression builder: pick a key, click chords, loop them with bass & drums.
-import { keyChords, CHORDS, PRESETS, NEXT_MOVES, chordSymbol, noteName, prefersFlats, pc } from './theory.js';
-import { piano, bass, drum } from './synth.js';
+import { keyChords, PRESETS, NEXT_MOVES, chordSymbol, noteName, prefersFlats, pc } from './theory.js';
+import { piano } from './synth.js';
+import { voice, chordStep, bassStep, grooveStep } from './accomp.js';
 import { Clock, register } from './clock.js';
 import { audio } from '../audio.js';
 import { store, toast } from '../utils.js';
 
 const MAX = 16;
-
-/** Pick the inversion of a chord nearest to the previous voicing (smooth voice leading). */
-function voice(root, type, prev) {
-  const iv = CHORDS[type].iv.map((i) => i % 12);
-  const tones = [...new Set(iv)];
-  const cands = [];
-  for (let base = 50; base <= 62; base++) {
-    // build a close voicing starting from the chord tone at/above `base`
-    const v = tones.map((t) => { let m = 48 + pc(root + t); while (m < base) m += 12; return m; }).sort((a, b) => a - b);
-    if (v[v.length - 1] <= 79) cands.push(v);
-  }
-  if (!prev) return cands.find((v) => v[0] >= 55) || cands[0];
-  const cost = (v) => v.reduce((s, m, i) => s + Math.abs(m - (prev[i] ?? prev[prev.length - 1])), 0) + Math.abs(v[0] - 60) * 0.3;
-  return cands.reduce((best, v) => (cost(v) < cost(best) ? v : best));
-}
 
 export function initProgression() {
   const $ = (id) => document.getElementById(id);
@@ -148,29 +134,9 @@ export function initProgression() {
       const pos = step % per;
       const v = voicings[idx]; const c = chordOf(st.items[idx]);
       const dur = eighth();
-      switch (st.style) {
-        case 'block': if (pos === 0) v.forEach((m) => piano(m, t, dur * per * 0.95, 0.65)); break;
-        case 'arp': { const seq = [...v, v[1] + 12, ...[...v].reverse().slice(1)]; piano(seq[pos % seq.length], t, dur * 2.2, 0.6); break; }
-        case 'ballad': if (pos === 0 || pos === per / 2) { piano(v[0] - 12, t, dur * per / 2, 0.55); v.forEach((m, k) => piano(m, t + 0.03 + k * 0.03, dur * per / 2, 0.45)); } break;
-        case 'swing': if (pos % 4 === 2 || pos === 0) v.forEach((m) => piano(m, t, dur * 0.9, 0.5)); break;
-        default: { // strum: D . D U . U D U
-          const pat = [1, 0, 1, 0.6, 0, 0.6, 1, 0.6];
-          const vel = pat[pos % 8];
-          if (vel) { const down = vel === 1; (down ? v : [...v].reverse()).forEach((m, k) => piano(m, t + k * 0.012, dur * 1.8, 0.55 * vel)); }
-        }
-      }
-      if (st.bass) {
-        const r = 36 + pc(c.root);
-        if (pos === 0) bass(r, t, dur * 3, 0.9);
-        else if (pos === per - 2 && per >= 6) bass(r + 7 > 47 ? r - 5 : r + 7, t, dur * 1.5, 0.6);
-        else if (pos === per / 2 && per >= 6) bass(r, t, dur * 1.5, 0.7);
-      }
-      if (st.drums) {
-        const b = step % 8;
-        if (b === 0 || b === 4 || (b === 5 && Math.floor(step / 8) % 2)) drum('kick', t, 0.9);
-        if (b === 2 || b === 6) drum('snare', t, 0.7);
-        drum('hat', t, b % 2 ? 0.35 : 0.6);
-      }
+      chordStep(st.style, v, pos, per, t, dur);
+      if (st.bass) bassStep(c.root, pos, per, t, dur);
+      if (st.drums) { grooveStep('Pop', step * 2, t); grooveStep('Pop', step * 2 + 1, t + dur / 2); }
     },
     onVisual(step) {
       if (!st.items.length) return;

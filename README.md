@@ -22,7 +22,7 @@ A surprise website: a gift box that won't open on the first try, and behind it a
 
 ## 🎹 The Practice Room (`music.html`)
 
-A second tab of genuinely useful music tools:
+A second page of nine genuinely useful music tools:
 
 - **Metronome**: tap tempo, per-beat accents, subdivisions (8ths, triplets, 16ths), four click sounds, and a speed trainer that raises the tempo every few bars.
 - **Tuner**: microphone pitch detection (YIN), a cents needle, instrument presets (guitar, bass, ukulele, violin…), reference tones and A4 calibration.
@@ -30,6 +30,9 @@ A second tab of genuinely useful music tools:
 - **Progression Builder**: diatonic and borrowed chords with roman numerals, next-chord suggestions, voice-led playback in five styles with optional bass and drums, and famous presets.
 - **Drum Machine**: a 16-step, 9-instrument sequencer with accents, swing, mute, presets and four pattern slots.
 - **Ear Trainer**: intervals and chord qualities, with song hints, a compare mode and per-item accuracy stats.
+- **Looper**: four tempo-synced tracks of microphone audio (captured sample-accurately with an AudioWorklet), keys, bass or drum pads. Includes count-in, quantise, overdub, undo, mute, volume, latency nudge, and export of two loops to an audio file.
+- **Sight Reading**: notes drawn on a real staff (treble, bass or grand), with key signatures, accidentals and ledger lines. Answer with letter keys, the piano, or by playing a real instrument into the mic. Has a 60-second challenge with best scores and a "notes to work on" list.
+- **Song Sketchpad**: write sections with chords, lengths, feel, drums and lyrics, then arrange them into a song and play it back with a live lyric sheet and automatic drum fills. Has a song library, chord-chart export, and share links that carry the whole song.
 
 Plain HTML, CSS and JavaScript modules. No libraries, no build step, no image or audio files: every visual is drawn on canvas and every sound is made with the Web Audio API.
 

@@ -7,6 +7,9 @@ import { initExplorer } from './explorer.js';
 import { initProgression } from './progression.js';
 import { initDrums } from './drums.js';
 import { initEar } from './ear.js';
+import { initLooper } from './looper.js';
+import { initSight } from './sight.js';
+import { initSong } from './song.js';
 
 initSky();
 setMuted(false); // the main site's mute toggle shouldn't silence the instruments here
@@ -19,6 +22,9 @@ safe('explorer', initExplorer);
 safe('progression', initProgression);
 safe('drums', initDrums);
 safe('ear', initEar);
+safe('looper', initLooper);
+safe('sight', initSight);
+safe('song', initSong);
 
 const tabs = [...document.querySelectorAll('.mp-tabs a')];
 const panels = [...document.querySelectorAll('.tool')];
@@ -54,7 +60,7 @@ window.addEventListener('keydown', (e) => {
     tools[active]?.toggle?.();
     return;
   }
-  if (active === 'metronome' && tools.metronome?.keys(e)) e.preventDefault();
+  if (tools[active]?.keys?.(e)) e.preventDefault();
 });
 
 // Hidden tabs throttle timers, which would make the clocks drift; stop cleanly instead.
