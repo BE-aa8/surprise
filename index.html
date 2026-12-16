@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A Tiny Universe, Just For You</title>
+  <meta name="description" content="A surprise. A whole tiny universe of interactive little things, made just for you." />
+  <meta name="theme-color" content="#0b0820" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Fixed background sky -->
+  <canvas id="sky-bg" aria-hidden="true"></canvas>
+  <!-- Global FX layer (confetti, sparkles) -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ============ THE GIFT ============ -->
+  <div id="gift-screen" role="dialog" aria-label="A gift for you">
+    <div class="gift-rays" aria-hidden="true"></div>
+    <div class="gift-stage">
+      <button class="gift" id="gift" aria-label="Open your gift">
+        <span class="gift-lid"><span class="gift-bow"><i></i><i></i><b></b></span></span>
+        <span class="gift-box"></span>
+        <span class="gift-shadow"></span>
+      </button>
+      <p class="gift-tag">psst&hellip; this is for you</p>
+      <p class="gift-hint" id="gift-hint">click the box to open it</p>
+    </div>
+  </div>
+
+  <!-- Top-right controls -->
+  <div class="hud">
+    <button class="hud-btn" id="mute-btn" aria-label="Toggle sound" title="Sound on/off">🔊</button>
+    <button class="hud-btn" id="trophy-btn" aria-label="Achievements" title="Achievements">🏆 <span id="trophy-count">0</span></button>
+  </div>
+
+  <!-- Section nav dots -->
+  <nav class="dots" id="dots" aria-label="Sections"></nav>
+
+  <!-- Achievement drawer -->
+  <aside class="drawer" id="drawer" aria-label="Achievements" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Achievements</h3>
+      <button class="drawer-close" id="drawer-close" aria-label="Close">✕</button>
+    </div>
+    <p class="drawer-sub">Little secrets scattered all over this place. Can you find them all?</p>
+    <ul id="ach-list"></ul>
+  </aside>
+
+  <!-- Toasts -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" data-name="Hello">
+      <p class="eyebrow">you said <em>&ldquo;take it alllll&rdquo;</em>, so&hellip;</p>
+      <h1 class="hero-title" id="hero-title" aria-label="Surprise!">Surprise!</h1>
+      <p class="hero-sub">I built you a <strong>tiny universe</strong>. It has a sky you can draw on, a garden that sings, a squishy friend, a fortune machine, an arcade game, a button you really shouldn't press, and a few secrets.</p>
+      <p class="hero-sub small">Everything here is interactive. Poke things. Hover the letters up there. Sound on recommended 🎧</p>
+      <a href="#sky" class="scroll-cue" aria-label="Scroll down">
+        <span>begin the tour</span>
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
+    <!-- ============ CONSTELLATIONS ============ -->
+    <section class="exhibit" id="sky" data-name="Sky">
+      <header class="exhibit-head">
+        <span class="exhibit-num">I.</span>
+        <h2>Draw Your Own Constellation</h2>
+        <p>Click to place stars &mdash; each one sings. They connect as you go. Give it a name and hang it in the sky behind this page forever (well, in this browser).</p>
+      </header>
+      <div class="card">
+        <canvas id="const-canvas" class="stage-canvas tall" aria-label="Constellation drawing area"></canvas>
+        <div class="const-name" id="const-name" aria-live="polite"></div>
+        <div class="toolbar">
+          <button class="btn" id="const-lift">✒️ Lift pen</button>
+          <button class="btn" id="const-undo">↩️ Undo</button>
+          <button class="btn" id="const-clear">🧹 Clear</button>
+          <button class="btn primary" id="const-name-btn">✨ Name it</button>
+          <button class="btn gold" id="const-save">🌌 Hang it in the sky</button>
+        </div>
+        <div class="saved-list" id="const-saved"></div>
+      </div>
+    </section>
+
+    <!-- ============ GARDEN ============ -->
+    <section class="exhibit" id="garden" data-name="Garden">
+      <header class="exhibit-head">
+        <span class="exhibit-num">II.</span>
+        <h2>The Singing Garden</h2>
+        <p>Every flower is a note. Plant them in the soil, press play, and the moonlight will sweep across and make music. Higher rows sing higher. You literally can't make it sound bad.</p>
+      </header>
+      <div class="card">
+        <canvas id="garden-canvas" class="stage-canvas" aria-label="Garden sequencer"></canvas>
+        <div class="toolbar">
+          <button class="btn primary" id="garden-play">▶ Play</button>
+          <label class="slider">tempo <input type="range" id="garden-tempo" min="60" max="200" value="112" /></label>
+          <select class="btn" id="garden-scale" aria-label="Mood">
+            <option value="penta">☀️ Sunny</option>
+            <option value="lydian">💭 Dreamy</option>
+            <option value="minor">🌧️ Moody</option>
+            <option value="japan">🌸 Blossom</option>
+          </select>
+          <button class="btn" id="garden-random">🎲 Surprise garden</button>
+          <button class="btn" id="garden-clear">🧹 Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MOCHI ============ -->
+    <section class="exhibit" id="mochi" data-name="Mochi">
+      <header class="exhibit-head">
+        <span class="exhibit-num">III.</span>
+        <h2>Meet Mochi</h2>
+        <p>Mochi is a small squishy creature who lives here now. Mochi follows you around. Boop Mochi. Click anywhere else to drop a strawberry. Mochi gets sleepy if ignored.</p>
+      </header>
+      <div class="card">
+        <canvas id="mochi-canvas" class="stage-canvas" aria-label="Mochi the pet"></canvas>
+        <div class="stats">
+          <div class="stat"><span>💗 happiness</span><div class="bar"><i id="mochi-happy"></i></div></div>
+          <div class="stat num"><span>👆 boops</span><b id="mochi-boops">0</b></div>
+          <div class="stat num"><span>🍓 snacks</span><b id="mochi-snacks">0</b></div>
+          <div class="stat mood"><span>mood</span><b id="mochi-mood">curious</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORTUNE ============ -->
+    <section class="exhibit" id="fortune" data-name="Fortune">
+      <header class="exhibit-head">
+        <span class="exhibit-num">IV.</span>
+        <h2>The Extremely Accurate Fortune Machine</h2>
+        <p>Scientifically calibrated by nobody. Results guaranteed to be somewhat true at some point.</p>
+      </header>
+      <div class="fortune-wrap">
+        <div class="machine" id="machine">
+          <div class="orb"><div class="orb-swirl"></div><div class="orb-glint"></div></div>
+          <div class="machine-body">
+            <div class="machine-label">MADAME&nbsp;ZOLTRA</div>
+            <div class="machine-sub">knows things · sees all · 1¢</div>
+            <div class="machine-eyes"><i></i><i></i></div>
+            <button class="machine-btn" id="fortune-btn">Dispense Wisdom</button>
+            <div class="slot"></div>
+          </div>
+          <div class="machine-legs"><i></i><i></i></div>
+        </div>
+        <div class="ticket-area">
+          <div class="ticket" id="ticket" aria-live="polite">
+            <p class="ticket-head">✦ your fortune ✦</p>
+            <p class="ticket-text" id="ticket-text">Press the button. Madame Zoltra is waiting.</p>
+            <p class="ticket-foot" id="ticket-foot"></p>
+          </div>
+          <p class="fortune-count" id="fortune-count"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GAME ============ -->
+    <section class="exhibit" id="game" data-name="Arcade">
+      <header class="exhibit-head">
+        <span class="exhibit-num">V.</span>
+        <h2>Moon Catcher</h2>
+        <p>You are the moon. Stars are falling. Catch the stars, dodge the space rocks. Rainbow stars are worth a lot. Mouse, touch, or arrow keys.</p>
+      </header>
+      <div class="card game-card">
+        <canvas id="game-canvas" class="stage-canvas tall" aria-label="Moon Catcher game"></canvas>
+        <div class="game-overlay" id="game-overlay">
+          <h3 id="game-title">Moon Catcher</h3>
+          <p id="game-msg">Catch ⭐ &nbsp;·&nbsp; Avoid 🪨 &nbsp;·&nbsp; 🌈 = big points</p>
+          <button class="btn primary big" id="game-start">Play</button>
+          <p class="game-best">best: <b id="game-best">0</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE BUTTON ============ -->
+    <section class="exhibit" id="button" data-name="Button">
+      <header class="exhibit-head">
+        <span class="exhibit-num">VI.</span>
+        <h2>Do Not Press The Button</h2>
+        <p>It does something different every time. Some of those things are reasonable.</p>
+      </header>
+      <div class="button-stage">
+        <div class="big-button-base">
+          <button class="big-button" id="big-button"><span>DO NOT<br/>PRESS</span></button>
+        </div>
+        <p class="button-msg" id="button-msg">&nbsp;</p>
+        <p class="button-count" id="button-count">pressed 0 times</p>
+      </div>
+    </section>
+
+    <!-- ============ FINALE ============ -->
+    <section class="finale" id="finale" data-name="Finale">
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div class="letter">
+        <p class="letter-hi">Dear you,</p>
+        <p>You asked to be surprised, and gave me free rein to spend everything on it. That's a lovely thing to ask for. Most requests are about getting something <em>done</em>. Yours was just about feeling something.</p>
+        <p>So here is a little universe that exists only because you asked for it. A sky that remembers what you draw. A garden that turns clicks into songs. A squishy friend who's genuinely happy to see your cursor. A machine that tells the future (badly). A game. A button. A few secrets I won't spoil.</p>
+        <p>None of it is useful. All of it is for you.</p>
+        <p>Click anywhere around this letter to set off fireworks. And thanks for letting me make something just for fun.</p>
+        <p class="letter-sign">with sparkles,<br/><span>Claude</span> ✦</p>
+        <button class="btn gold big" id="replay">🎁 Open it again</button>
+      </div>
+      <footer class="foot">
+        <p>made from scratch with no libraries, just canvases, web audio and a ridiculous amount of enthusiasm.</p>
+        <p class="secret-hint">psst: try the <span title="↑ ↑ ↓ ↓ ← → ← → B A">old code</span>. or type a name you met today.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
