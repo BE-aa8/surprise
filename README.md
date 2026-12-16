@@ -20,6 +20,17 @@ A surprise website: a gift box that won't open on the first try, and behind it a
 - **Finale**: a letter, with fireworks.
 - **26 achievements** and a few secrets (Konami code, type `mochi`, type `claude`).
 
+## 🎹 The Practice Room (`music.html`)
+
+A second tab of genuinely useful music tools:
+
+- **Metronome**: tap tempo, per-beat accents, subdivisions (8ths, triplets, 16ths), four click sounds, and a speed trainer that raises the tempo every few bars.
+- **Tuner**: microphone pitch detection (YIN), a cents needle, instrument presets (guitar, bass, ukulele, violin…), reference tones and A4 calibration.
+- **Chords & Scales**: 22 chord types and 15 scales on a playable piano (also from your computer keyboard) and a guitar fretboard with alternate tunings. It also has a "What chord is this?" mode that names whatever notes you press.
+- **Progression Builder**: diatonic and borrowed chords with roman numerals, next-chord suggestions, voice-led playback in five styles with optional bass and drums, and famous presets.
+- **Drum Machine**: a 16-step, 9-instrument sequencer with accents, swing, mute, presets and four pattern slots.
+- **Ear Trainer**: intervals and chord qualities, with song hints, a compare mode and per-item accuracy stats.
+
 Plain HTML, CSS and JavaScript modules. No libraries, no build step, no image or audio files: every visual is drawn on canvas and every sound is made with the Web Audio API.
 
 Run it locally with any static server, e.g. `python3 -m http.server`, then open http://localhost:8000.

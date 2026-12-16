@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Practice Room · Music Tools</title>
+  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine and ear trainer." />
+  <meta name="theme-color" content="#0b0820" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="music.css" />
+</head>
+<body class="music-page">
+  <canvas id="sky-bg" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <header class="mp-top">
+    <a class="mp-back" href="./">← Tiny Universe</a>
+    <div class="mp-brand">
+      <h1>The Practice Room</h1>
+      <p>Real tools for making music. Everything runs in your browser, and your settings are saved.</p>
+    </div>
+    <nav class="mp-tabs" role="tablist" aria-label="Music tools">
+      <a role="tab" href="#metronome" data-tab="metronome"><i>⏱️</i>Metronome</a>
+      <a role="tab" href="#tuner" data-tab="tuner"><i>🎤</i>Tuner</a>
+      <a role="tab" href="#explorer" data-tab="explorer"><i>🎹</i>Chords &amp; Scales</a>
+      <a role="tab" href="#progression" data-tab="progression"><i>🎼</i>Progressions</a>
+      <a role="tab" href="#drums" data-tab="drums"><i>🥁</i>Drum Machine</a>
+      <a role="tab" href="#ear" data-tab="ear"><i>👂</i>Ear Trainer</a>
+    </nav>
+  </header>
+
+  <main class="mp-main">
+    <!-- ================= METRONOME ================= -->
+    <section class="tool" id="tool-metronome" role="tabpanel" data-tool="metronome">
+      <div class="tool-grid met">
+        <div class="panel met-main">
+          <div class="pendulum" aria-hidden="true"><div class="arm" id="met-arm"><i></i></div><div class="pivot"></div></div>
+          <div class="bpm-row">
+            <button class="round" id="met-minus5" aria-label="Minus 5">−5</button>
+            <button class="round" id="met-minus" aria-label="Minus 1">−</button>
+            <div class="bpm-box"><input id="met-bpm" type="number" min="20" max="300" aria-label="Beats per minute" /><span>BPM</span></div>
+            <button class="round" id="met-plus" aria-label="Plus 1">+</button>
+            <button class="round" id="met-plus5" aria-label="Plus 5">+5</button>
+          </div>
+          <p class="tempo-name"><span id="met-name">Moderato</span> · <span id="met-bar">bar 0</span></p>
+          <input type="range" id="met-slider" class="wide-range" min="20" max="300" aria-label="Tempo" />
+          <div class="beat-dots" id="met-dots"></div>
+          <p class="hint">Click a beat to cycle its accent: <b class="a2">accent</b> → <b class="a1">normal</b> → <b class="a0">silent</b>.</p>
+          <div class="row-center">
+            <button class="btn primary big" id="met-play">▶ Start</button>
+            <button class="btn big" id="met-tap">👆 Tap tempo</button>
+          </div>
+          <div class="row-center small-btns">
+            <button class="btn small" id="met-half">½ tempo</button>
+            <button class="btn small" id="met-double">2× tempo</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Settings</h3>
+          <label class="field">Beats per bar
+            <select id="met-beats">
+              <option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+            </select>
+          </label>
+          <label class="field">Subdivision
+            <select id="met-sub">
+              <option value="1">♩ Quarter notes</option>
+              <option value="2">♫ Eighth notes</option>
+              <option value="3">³ Triplets</option>
+              <option value="4">𝅘𝅥𝅯 Sixteenths</option>
+            </select>
+          </label>
+          <label class="field">Sound
+            <select id="met-sound">
+              <option value="click">Click</option>
+              <option value="wood">Woodblock</option>
+              <option value="beep">Beep</option>
+              <option value="cowbell">Cowbell</option>
+            </select>
+          </label>
+          <label class="field">Volume <input type="range" id="met-vol" min="0.1" max="2" step="0.05" value="1" /></label>
+          <h3>Speed trainer <label class="switch"><input type="checkbox" id="met-tr-on" /><span></span></label></h3>
+          <p class="muted small">Start slow and let the metronome speed up as you go.</p>
+          <div class="trainer">
+            <label>Add <input type="number" id="met-tr-inc" value="2" min="-20" max="20" /> BPM</label>
+            <label>every <input type="number" id="met-tr-bars" value="4" min="1" max="64" /> bars</label>
+            <label>up to <input type="number" id="met-tr-target" value="140" min="20" max="300" /> BPM</label>
+          </div>
+          <p class="muted small keys">⌨️ <kbd>Space</kbd> start/stop · <kbd>↑</kbd><kbd>↓</kbd> tempo (hold <kbd>Shift</kbd> for ±5) · <kbd>T</kbd> tap</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TUNER ================= -->
+    <section class="tool" id="tool-tuner" role="tabpanel" data-tool="tuner" hidden>
+      <div class="tool-grid tun">
+        <div class="panel tun-main">
+          <div class="gauge" id="tun-gauge">
+            <div class="scale">
+              <span style="--a:-45deg">−50</span><span style="--a:-22.5deg">−25</span><span style="--a:0deg">0</span><span style="--a:22.5deg">+25</span><span style="--a:45deg">+50</span>
+            </div>
+            <div class="needle" id="tun-needle"></div>
+            <div class="hub"></div>
+            <div class="readout"><b id="tun-note">–</b><sub id="tun-oct"></sub></div>
+          </div>
+          <div class="tun-meta"><span id="tun-cents">0¢</span><span id="tun-freq">— Hz</span></div>
+          <p class="tun-status" id="tun-status">Press start and allow microphone access. Nothing is recorded or sent anywhere.</p>
+          <canvas id="tun-hist" class="tun-hist" aria-label="Pitch stability over time"></canvas>
+          <div class="row-center"><button class="btn primary big" id="tun-start">🎤 Start tuner</button></div>
+        </div>
+        <div class="panel">
+          <h3>Instrument</h3>
+          <label class="field"><select id="tun-inst" aria-label="Instrument"></select></label>
+          <p class="muted small">Tap a string to hear its reference note. While you play, the nearest string lights up and turns green when it's in tune.</p>
+          <div class="strings" id="tun-strings"></div>
+          <h3>Calibration</h3>
+          <label class="field">A4 = <input type="number" id="tun-a4" min="415" max="466" step="1" /> Hz</label>
+          <p class="muted small">440 Hz is standard. Some orchestras use 442, and baroque ensembles often use 415.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPLORER ================= -->
+    <section class="tool" id="tool-explorer" role="tabpanel" data-tool="explorer" hidden>
+      <div class="panel">
+        <div class="seg">
+          <button data-exmode="chord">Chords</button>
+          <button data-exmode="scale">Scales</button>
+          <button data-exmode="identify">What chord is this?</button>
+        </div>
+        <div class="roots" id="ex-roots"></div>
+        <div class="row-center wrap">
+          <select id="ex-type" class="btn" aria-label="Type"></select>
+          <select id="ex-labels" class="btn" aria-label="Labels">
+            <option value="notes">Show note names</option>
+            <option value="degrees">Show intervals</option>
+          </select>
+          <button class="btn primary" id="ex-play">▶ Play</button>
+          <button class="btn" id="ex-clear" hidden>🧹 Clear notes</button>
+        </div>
+        <h2 class="ex-title" id="ex-title"></h2>
+        <div class="note-chips" id="ex-notes"></div>
+        <p class="formula" id="ex-formula"></p>
+        <div id="ex-id" class="id-panel" hidden><div id="ex-id-result"></div></div>
+        <div class="piano-wrap"><div id="ex-piano"></div></div>
+        <p class="muted small center">⌨️ Play the piano from your keyboard: <kbd>A</kbd>–<kbd>;</kbd> for white keys, <kbd>W E T Y U O P</kbd> for black keys, <kbd>Z</kbd>/<kbd>X</kbd> to change octave.</p>
+        <div class="fret-head">
+          <h3>Guitar fretboard</h3>
+          <select id="ex-tuning" class="btn small" aria-label="Tuning"></select>
+        </div>
+        <div class="fret-wrap"><div id="ex-fret"></div></div>
+        <div id="ex-extra" class="ex-extra"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROGRESSIONS ================= -->
+    <section class="tool" id="tool-progression" role="tabpanel" data-tool="progression" hidden>
+      <div class="panel">
+        <div class="row-center wrap">
+          <label class="field inline">Key <select id="pr-key"></select></label>
+          <label class="field inline"><select id="pr-mode"><option value="major">major</option><option value="minor">minor</option></select></label>
+          <label class="check"><input type="checkbox" id="pr-sev" /> 7th chords</label>
+        </div>
+        <p class="mini-head">Chords in this key: click to add. <span class="legend"><i class="sug"></i> good next choice <i class="bor"></i> borrowed (outside the key)</span></p>
+        <div class="palette" id="pr-palette"></div>
+        <p class="mini-head">Your progression <span class="muted">(drag to reorder, × to remove, click to hear)</span></p>
+        <div class="timeline" id="pr-timeline"></div>
+        <p class="summary" id="pr-summary"></p>
+        <div class="row-center wrap">
+          <button class="btn primary big" id="pr-play">▶ Play loop</button>
+          <label class="slider">tempo <input type="range" id="pr-bpm" min="50" max="180" /> <b id="pr-bpm-label"></b></label>
+          <select id="pr-style" class="btn" aria-label="Playing style">
+            <option value="strum">🎸 Strum</option>
+            <option value="block">🎹 Block chords</option>
+            <option value="arp">✨ Arpeggio</option>
+            <option value="ballad">🌙 Ballad</option>
+            <option value="swing">🎷 Swing comp</option>
+          </select>
+          <select id="pr-beats" class="btn" aria-label="Beats per chord">
+            <option value="2">2 beats / chord</option>
+            <option value="4">4 beats / chord</option>
+            <option value="8">8 beats / chord</option>
+          </select>
+          <label class="check"><input type="checkbox" id="pr-bass" /> bass</label>
+          <label class="check"><input type="checkbox" id="pr-drums" /> drums</label>
+        </div>
+        <div class="row-center wrap">
+          <button class="btn" id="pr-random">🎲 Random progression</button>
+          <button class="btn" id="pr-copy">📋 Copy chords</button>
+          <button class="btn" id="pr-clear">🧹 Clear</button>
+        </div>
+        <p class="mini-head">Famous progressions</p>
+        <div class="row-center wrap" id="pr-presets"></div>
+      </div>
+    </section>
+
+    <!-- ================= DRUMS ================= -->
+    <section class="tool" id="tool-drums" role="tabpanel" data-tool="drums" hidden>
+      <div class="panel">
+        <div class="row-center wrap">
+          <button class="btn primary big" id="dm-play">▶ Play</button>
+          <label class="slider">tempo <input type="range" id="dm-bpm" min="60" max="180" /> <b id="dm-bpm-label"></b></label>
+          <label class="slider">swing <input type="range" id="dm-swing" min="0" max="60" /> <b id="dm-swing-label"></b></label>
+          <select id="dm-preset" class="btn" aria-label="Load a preset"><option value="">📂 Load a beat…</option></select>
+          <span class="slots" id="dm-slots"></span>
+        </div>
+        <div class="dm-grid" id="dm-grid"></div>
+        <p class="muted small center">Click a step to cycle <b>off → on → accent</b>. Drag to paint. Shift-click a step to clear it, and shift-click (or long-press) an instrument name to mute it. Patterns save automatically to slots A–D.</p>
+        <div class="row-center wrap">
+          <button class="btn" id="dm-random">🎲 Random beat</button>
+          <button class="btn" id="dm-clear">🧹 Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EAR TRAINER ================= -->
+    <section class="tool" id="tool-ear" role="tabpanel" data-tool="ear" hidden>
+      <div class="tool-grid ear">
+        <div class="panel">
+          <div class="seg">
+            <button data-earset="intervals">Intervals</button>
+            <button data-earset="chords">Chord qualities</button>
+          </div>
+          <div class="row-center wrap">
+            <label class="field inline">Direction
+              <select id="ear-dir">
+                <option value="up">Ascending</option>
+                <option value="down">Descending</option>
+                <option value="harmonic">Together</option>
+                <option value="random">Mixed</option>
+              </select>
+            </label>
+            <button class="btn primary big" id="ear-new">▶ New question</button>
+            <button class="btn" id="ear-replay">🔁 Replay</button>
+          </div>
+          <p class="ear-feedback" id="ear-feedback">Press "New question" to start.</p>
+          <div class="answers" id="ear-answers"></div>
+          <p class="muted small center">The small grey text is a memory aid: a song that starts with that interval, or the feeling of the chord.</p>
+        </div>
+        <div class="panel">
+          <h3>Practise these</h3>
+          <div class="pick" id="ear-pick"></div>
+          <h3>This session</h3>
+          <p class="ear-score">Score: <b id="ear-score">0/0</b> · Streak: <b id="ear-streak">0</b></p>
+          <h3>All-time accuracy</h3>
+          <div id="ear-stats"></div>
+          <button class="btn small" id="ear-reset">Reset stats</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mp-foot">
+    <p>Part of <a href="./">a tiny universe</a> · every sound is synthesised live in your browser, and nothing you play or say leaves your device.</p>
+  </footer>
+
+  <script type="module" src="js/music/app.js"></script>
+</body>
+</html>

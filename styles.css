@@ -563,3 +563,7 @@ body.fx-disco .disco-ball { display: block; }
 .map-grid b { font-size: 15px; }
 .map-grid span { font-size: 13px; color: var(--muted); }
 .map { padding-bottom: 20px; }
+
+.hud-link { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.map-grid a.map-special { border-color: #ffd36e66; background: linear-gradient(135deg, #ffd36e22, #ff7eb618); }
+@media (max-width: 520px) { .hud-link span { display: none; } }
