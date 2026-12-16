@@ -59,12 +59,39 @@
     <section class="hero" id="hero" data-name="Hello">
       <p class="eyebrow">you said <em>&ldquo;take it alllll&rdquo;</em>, so&hellip;</p>
       <h1 class="hero-title" id="hero-title" aria-label="Surprise!">Surprise!</h1>
-      <p class="hero-sub">I built you a <strong>tiny universe</strong>. It has a sky you can draw on, a garden that sings, a squishy friend, a fortune machine, an arcade game, a button you really shouldn't press, an aquarium, a light kaleidoscope, a theremin, a snow globe, a planet factory, and a few secrets.</p>
+      <p class="hero-sub">I built you a <strong>tiny universe</strong>. It has a sky you can draw on, a garden that sings, a squishy friend, a fortune machine, an arcade game, a button you really shouldn't press, an aquarium, a light kaleidoscope, a theremin, a snow globe, a planet factory, endless bubble wrap, a koi pond, a firefly meadow, a word fountain, and a few secrets.</p>
       <p class="hero-sub small">Everything here is interactive. Poke things. Hover the letters up there. Sound on recommended 🎧</p>
-      <a href="#sky" class="scroll-cue" aria-label="Scroll down">
+      <a href="#map" class="scroll-cue" aria-label="Scroll down">
         <span>begin the tour</span>
         <svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
+    </section>
+
+    <!-- ============ MAP ============ -->
+    <section class="exhibit map" id="map" data-name="Map">
+      <header class="exhibit-head">
+        <span class="exhibit-num">✦</span>
+        <h2>Map of Your Universe</h2>
+        <p>Fifteen little worlds. Scroll through them in order, or jump straight to whichever one is calling you.</p>
+      </header>
+      <div class="map-grid">
+        <a href="#sky"><i>🌌</i><b>Constellations</b><span>draw the sky</span></a>
+        <a href="#garden"><i>🌷</i><b>Singing Garden</b><span>flowers make music</span></a>
+        <a href="#mochi"><i>🍡</i><b>Mochi</b><span>a squishy friend</span></a>
+        <a href="#fortune"><i>🔮</i><b>Madame Zoltra</b><span>your future, roughly</span></a>
+        <a href="#game"><i>🌙</i><b>Moon Catcher</b><span>arcade game</span></a>
+        <a href="#button"><i>🔴</i><b>The Button</b><span>do not press</span></a>
+        <a href="#aquarium"><i>🐠</i><b>Aquarium</b><span>fish with names</span></a>
+        <a href="#kaleido"><i>🪩</i><b>Kaleidoscope</b><span>paint with light</span></a>
+        <a href="#theremin"><i>🎻</i><b>Theremin</b><span>spooky music</span></a>
+        <a href="#snowglobe"><i>❄️</i><b>Snow Globe</b><span>shake it</span></a>
+        <a href="#planet"><i>🪐</i><b>Planet Workshop</b><span>build a world</span></a>
+        <a href="#bubblewrap"><i>🫧</i><b>Bubble Wrap</b><span>pop pop pop</span></a>
+        <a href="#pond"><i>🌊</i><b>Koi Pond</b><span>ripples &amp; rain</span></a>
+        <a href="#fireflies"><i>🫙</i><b>Firefly Meadow</b><span>catch &amp; release</span></a>
+        <a href="#words"><i>🔠</i><b>Word Fountain</b><span>type &amp; tumble</span></a>
+        <a href="#finale"><i>💌</i><b>A Letter</b><span>and fireworks</span></a>
+      </div>
     </section>
 
     <!-- ============ CONSTELLATIONS ============ -->
@@ -297,13 +324,77 @@
       </div>
     </section>
 
+    <!-- ============ BUBBLE WRAP ============ -->
+    <section class="exhibit" id="bubblewrap" data-name="Bubble Wrap">
+      <header class="exhibit-head">
+        <span class="exhibit-num">XII.</span>
+        <h2>Infinite Bubble Wrap</h2>
+        <p>No explanation needed. Click, or drag across to pop a whole row. Pop the whole sheet and you get a fresh one. Some bubbles are lucky.</p>
+      </header>
+      <div class="card wrap-card">
+        <div class="wrap-sheet" id="wrap-sheet" role="group" aria-label="Bubble wrap"></div>
+        <div class="toolbar">
+          <span class="pill">lifetime pops: <b id="wrap-count">0</b></span>
+          <button class="btn" id="wrap-new">📦 Fresh sheet</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ POND ============ -->
+    <section class="exhibit" id="pond" data-name="Pond">
+      <header class="exhibit-head">
+        <span class="exhibit-num">XIII.</span>
+        <h2>The Moonlit Koi Pond</h2>
+        <p>Real ripple physics: every wave spreads, bounces off the edges and runs into the others. Trail your cursor across the water, tap it to make it sing, or bring on a rainstorm.</p>
+      </header>
+      <div class="card">
+        <canvas id="pond-canvas" class="stage-canvas tall" aria-label="Koi pond"></canvas>
+        <div class="toolbar"><button class="btn primary" id="pond-rain">🌧️ Make it rain</button></div>
+      </div>
+    </section>
+
+    <!-- ============ FIREFLIES ============ -->
+    <section class="exhibit" id="fireflies" data-name="Fireflies">
+      <header class="exhibit-head">
+        <span class="exhibit-num">XIV.</span>
+        <h2>Firefly Meadow</h2>
+        <p>A summer night that never ends. Catch fireflies in your jar (they&rsquo;re shy, so be quick), then click the jar to let them go. They don&rsquo;t mind, they&rsquo;re just happy to be included.</p>
+      </header>
+      <div class="card">
+        <canvas id="ff-canvas" class="stage-canvas tall" aria-label="Firefly meadow"></canvas>
+        <div class="toolbar">
+          <span class="pill">in your jar: <b id="ff-jar-count">0</b></span>
+          <button class="btn" id="ff-lights">💡 Synchronise!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORDS ============ -->
+    <section class="exhibit" id="words" data-name="Words">
+      <header class="exhibit-head">
+        <span class="exhibit-num">XV.</span>
+        <h2>The Word Fountain</h2>
+        <p>Type anything and the letters tumble out of the sky and pile up. Grab them, throw them around, and make a mess.</p>
+      </header>
+      <div class="card">
+        <canvas id="words-canvas" class="stage-canvas" aria-label="Word fountain"></canvas>
+        <form class="toolbar" id="words-form" autocomplete="off">
+          <input class="text-in" id="words-input" maxlength="60" placeholder="type something nice…" aria-label="Words to drop" />
+          <button class="btn primary" type="submit">⬇ Drop it</button>
+          <button class="btn" type="button" id="words-suggest">💡 Inspire me</button>
+          <button class="btn" type="button" id="words-quake">🫨 Shake</button>
+          <button class="btn" type="button" id="words-clear">🎈 Float away</button>
+        </form>
+      </div>
+    </section>
+
     <!-- ============ FINALE ============ -->
     <section class="finale" id="finale" data-name="Finale">
       <canvas id="fireworks" aria-hidden="true"></canvas>
       <div class="letter">
         <p class="letter-hi">Dear you,</p>
         <p>You asked to be surprised, and gave me free rein to spend everything on it. That's a lovely thing to ask for. Most requests are about getting something <em>done</em>. Yours was just about feeling something.</p>
-        <p>So here is a little universe that exists only because you asked for it. A sky that remembers what you draw. A garden that turns clicks into songs. A squishy friend who's genuinely happy to see your cursor. A machine that tells the future (badly). A game. A button. A tank of fish with silly names, a kaleidoscope, a theremin, a tiny winter in a glass ball, and planets nobody has ever seen before. A few secrets I won't spoil.</p>
+        <p>So here is a little universe that exists only because you asked for it. A sky that remembers what you draw. A garden that turns clicks into songs. A squishy friend who's genuinely happy to see your cursor. A machine that tells the future (badly). A game. A button. A tank of fish with silly names, a kaleidoscope, a theremin, a tiny winter in a glass ball, planets nobody has ever seen before, bubble wrap that never runs out, a pond, a meadow full of fireflies, and a fountain of words. A few secrets I won't spoil.</p>
         <p>None of it is useful. All of it is for you.</p>
         <p>Click anywhere around this letter to set off fireworks. And thanks for letting me make something just for fun.</p>
         <p class="letter-sign">with sparkles,<br/><span>Claude</span> ✦</p>

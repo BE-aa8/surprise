@@ -15,6 +15,10 @@ import { initKaleido } from './kaleido.js';
 import { initTheremin } from './theremin.js';
 import { initSnowGlobe } from './snowglobe.js';
 import { initPlanet } from './planet.js';
+import { initBubbleWrap } from './bubblewrap.js';
+import { initPond } from './pond.js';
+import { initFireflies } from './fireflies.js';
+import { initWords } from './words.js';
 import { setMuted, isMuted, chime, audio } from './audio.js';
 import { celebrate } from './fx.js';
 import { toast, store } from './utils.js';
@@ -40,6 +44,10 @@ safe('kaleido', initKaleido);
 safe('theremin', initTheremin);
 safe('snowglobe', initSnowGlobe);
 safe('planet', initPlanet);
+safe('bubblewrap', initBubbleWrap);
+safe('pond', initPond);
+safe('fireflies', initFireflies);
+safe('words', initWords);
 safe('finale', initFinale);
 
 // ---------- sound toggle ----------
@@ -70,7 +78,7 @@ const spy = new IntersectionObserver((entries) => {
 }, { threshold: 0.45 });
 sections.forEach((s) => spy.observe(s));
 
-const revealEls = document.querySelectorAll('.exhibit-head, .card, .fortune-wrap, .button-stage, .letter');
+const revealEls = document.querySelectorAll('.exhibit-head, .card, .fortune-wrap, .button-stage, .letter, .map-grid');
 revealEls.forEach((el) => el.classList.add('reveal'));
 const rev = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); rev.unobserve(e.target); }
