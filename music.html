@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Practice Room · Music Tools</title>
-  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine, ear trainer, looper, sight-reading trainer, song sketchpad, rhythm trainer, circle of fifths, guitar chord finder, chord transposer and producer toolbox." />
+  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine, ear trainer, looper, sight-reading trainer, song sketchpad, rhythm trainer, circle of fifths, guitar chord finder, chord transposer, producer toolbox, melody maker with MIDI export, fretboard trainer, singing trainer, spectrum analyzer and practice log." />
   <meta name="theme-color" content="#0b0820" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,6 +31,8 @@
         <a role="tab" href="#rhythm" data-tab="rhythm"><i>🥢</i>Rhythm Trainer</a>
         <a role="tab" href="#ear" data-tab="ear"><i>👂</i>Ear Trainer</a>
         <a role="tab" href="#sight" data-tab="sight"><i>🎼</i>Sight Reading</a>
+        <a role="tab" href="#fretboard" data-tab="fretboard"><i>🎯</i>Fretboard Trainer</a>
+        <a role="tab" href="#sing" data-tab="sing"><i>🎙️</i>Singing Trainer</a>
       </div>
       <div class="mp-group"><span>Theory</span>
         <a role="tab" href="#explorer" data-tab="explorer"><i>🎹</i>Chords &amp; Scales</a>
@@ -42,10 +44,13 @@
         <a role="tab" href="#drums" data-tab="drums"><i>🥁</i>Drum Machine</a>
         <a role="tab" href="#looper" data-tab="looper"><i>🔁</i>Looper</a>
         <a role="tab" href="#song" data-tab="song"><i>📝</i>Song Sketchpad</a>
+        <a role="tab" href="#melody" data-tab="melody"><i>✏️</i>Melody Maker</a>
       </div>
       <div class="mp-group"><span>Utilities</span>
         <a role="tab" href="#transpose" data-tab="transpose"><i>🔀</i>Transposer</a>
         <a role="tab" href="#toolbox" data-tab="toolbox"><i>🧰</i>Producer Toolbox</a>
+        <a role="tab" href="#spectrum" data-tab="spectrum"><i>📈</i>Spectrum Analyzer</a>
+        <a role="tab" href="#log" data-tab="log"><i>📅</i>Practice Log</a>
       </div>
     </nav>
   </header>
@@ -231,6 +236,7 @@
         <div class="row-center wrap">
           <button class="btn" id="dm-random">🎲 Random beat</button>
           <button class="btn" id="dm-clear">🧹 Clear</button>
+          <button class="btn" id="dm-midi">💾 MIDI</button>
         </div>
       </div>
     </section>
@@ -421,6 +427,7 @@
             <button class="btn small" id="sg-share">🔗 Copy share link</button>
             <button class="btn small" id="sg-copy">📋 Copy chord chart</button>
             <button class="btn small" id="sg-download">⬇ Download .txt</button>
+            <button class="btn small" id="sg-midi">💾 Export MIDI</button>
             <button class="btn small" id="sg-import">🎶 Import from Progressions</button>
           </div>
           <p class="muted small">Songs are saved in this browser. A share link carries the whole song (chords, feel and lyrics), so anyone who opens it gets their own copy.</p>
@@ -568,6 +575,155 @@
           <div class="row-center wrap"><label class="field inline"><input type="number" id="tb-bars" min="1" max="2000" /> bars =</label> <span id="tb-len-out"></span></div>
           <div class="row-center wrap"><label class="field inline"><input type="number" id="tb-mins" min="0" max="60" /> min <input type="number" id="tb-secs" min="0" max="59" /> s =</label> <span id="tb-bars-out"></span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= MELODY MAKER ================= -->
+    <section class="tool" id="tool-melody" role="tabpanel" data-tool="melody" hidden>
+      <div class="panel">
+        <div class="row-center wrap">
+          <button class="btn primary big" id="ml-play">▶ Play</button>
+          <label class="slider">tempo <input type="range" id="ml-bpm" min="50" max="180" /> <b id="ml-bpm-label"></b></label>
+          <label class="field inline">Key <select id="ml-key"></select></label>
+          <select id="ml-scale" class="btn" aria-label="Scale"></select>
+          <select id="ml-reg" class="btn" aria-label="Register"></select>
+          <select id="ml-inst" class="btn" aria-label="Instrument"></select>
+          <select id="ml-bars" class="btn" aria-label="Length"><option value="1">1 bar</option><option value="2">2 bars</option><option value="4">4 bars</option></select>
+        </div>
+        <div class="row-center wrap ml-tools">
+          <span class="muted small">New note length</span><div class="seg ml-len" id="ml-len"></div>
+          <label class="check"><input type="checkbox" id="ml-snap" /> only scale notes</label>
+          <label class="check"><input type="checkbox" id="ml-chords" /> chords from Progressions</label>
+          <select id="ml-groove" class="btn" aria-label="Drums"></select>
+        </div>
+        <div class="ml-wrap" id="ml-wrap"><canvas id="ml-canvas" aria-label="Piano roll: click to add a note, drag to move or stretch it, click a note to delete it"></canvas></div>
+        <p class="muted small" id="ml-info"></p>
+        <div class="row-center wrap">
+          <button class="btn" id="ml-idea">🎲 Give me an idea</button>
+          <button class="btn" id="ml-undo">↶ Undo</button>
+          <button class="btn" id="ml-down">♭ Down</button>
+          <button class="btn" id="ml-up">♯ Up</button>
+          <button class="btn" id="ml-oct">⇅ Octave</button>
+          <button class="btn" id="ml-clear">🧹 Clear</button>
+          <button class="btn primary" id="ml-midi">💾 Export MIDI</button>
+        </div>
+        <p class="muted small">Click the grid to add a note, drag a note to move it, drag its right edge to stretch it, and click it again to delete it. Green-tinted rows are notes of the chord playing underneath, which are the safest choices. Build the chords in the <a href="#progression">Progressions</a> tab.</p>
+      </div>
+    </section>
+
+    <!-- ================= FRETBOARD TRAINER ================= -->
+    <section class="tool" id="tool-fretboard" role="tabpanel" data-tool="fretboard" hidden>
+      <div class="panel">
+        <div class="row-center wrap">
+          <div class="seg" id="fq-mode"><button data-mode="name">🔤 Name that note</button><button data-mode="find">🔍 Find the note</button></div>
+        </div>
+        <div class="fq-top"><p class="fq-prompt" id="fq-prompt"></p><div class="fq-scorebox"><span id="fq-score"></span><span id="fq-streak"></span></div></div>
+        <div class="fq-board"><svg id="fq-svg" role="img" aria-label="Guitar fretboard"></svg></div>
+        <div class="fq-answers" id="fq-answers"></div>
+        <p class="fq-feedback" id="fq-feedback" aria-live="polite"></p>
+        <div class="row-center wrap">
+          <button class="btn small" id="fq-skip">⏭ Skip</button>
+          <select id="fq-tuning" class="btn" aria-label="Tuning"></select>
+          <label class="slider">frets <input type="range" id="fq-from" min="0" max="13" /> <input type="range" id="fq-to" min="2" max="15" /> <b id="fq-range-label"></b></label>
+          <label class="check"><input type="checkbox" id="fq-naturals" /> natural notes only</label>
+          <label class="check"><input type="checkbox" id="fq-heat" /> show my accuracy</label>
+          <button class="btn small ghost" id="fq-reset">🧹 Reset stats</button>
+        </div>
+        <div class="row-center wrap"><span class="muted small">Strings:</span><div class="fq-strings" id="fq-strings"></div></div>
+        <p class="muted small">Tip: in "Name that note", type the letter on your keyboard (Shift for sharps). Positions you miss come up more often. Learn the natural notes on the low E and A strings first: they're the roots of most barre chords.</p>
+      </div>
+    </section>
+
+    <!-- ================= SINGING TRAINER ================= -->
+    <section class="tool" id="tool-sing" role="tabpanel" data-tool="sing" hidden>
+      <div class="panel">
+        <div class="row-center wrap">
+          <button class="btn primary big" id="sg2-start">🎤 Start singing</button>
+          <select id="sg2-ex" class="btn" aria-label="Exercise"></select>
+          <select id="sg2-voice" class="btn" aria-label="Voice type"></select>
+          <select id="sg2-tol" class="btn" aria-label="Tolerance"><option value="15">Strict (±15¢)</option><option value="25">Normal (±25¢)</option><option value="40">Relaxed (±40¢)</option></select>
+        </div>
+        <div class="sg2-read">
+          <div><span class="muted small">Target</span><b id="sg2-target">–</b></div>
+          <div><span class="muted small">You're singing</span><b id="sg2-heard">…</b><span class="sg2-cents" id="sg2-cents"></span></div>
+        </div>
+        <canvas class="sg2-canvas" id="sg2-canvas" aria-label="Pitch trace"></canvas>
+        <p class="sg2-msg" id="sg2-msg" aria-live="polite"></p>
+        <div class="row-center wrap">
+          <button class="btn" id="sg2-ref">🔊 Play the notes</button>
+          <button class="btn" id="sg2-next">⏭ New exercise</button>
+          <span class="muted small" id="sg2-score"></span>
+        </div>
+        <p class="small" id="sg2-range"></p>
+        <p class="muted small">Headphones help, so the reference notes don't leak into the mic. The gold band is the target: keep your line inside it for one second. Try "Find my range" first, then pick the voice type that fits.</p>
+      </div>
+    </section>
+
+    <!-- ================= SPECTRUM ANALYZER ================= -->
+    <section class="tool" id="tool-spectrum" role="tabpanel" data-tool="spectrum" hidden>
+      <div class="tool-grid sp">
+        <div class="panel">
+          <div class="row-center wrap">
+            <button class="btn primary big" id="sp-start">🎤 Start analyzer</button>
+            <div class="seg" id="sp-view"><button data-view="spectrum">📊 Spectrum</button><button data-view="spectrogram">🌈 Spectrogram</button><button data-view="scope">〰️ Scope</button></div>
+            <button class="btn" id="sp-freeze">❄️ Freeze</button>
+          </div>
+          <canvas class="sp-canvas" id="sp-canvas" aria-label="Audio analyzer"></canvas>
+          <div class="row-center wrap">
+            <label class="slider">smoothing <input type="range" id="sp-smooth" min="0" max="0.95" step="0.05" /></label>
+            <label class="check"><input type="checkbox" id="sp-peaks" /> peak hold</label>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Loudest frequency</h3>
+          <div class="sp-peak" id="sp-peak"><b>–</b></div>
+          <p class="muted small">Level: <span id="sp-level">–</span></p>
+          <h3>Top peaks</h3>
+          <ol class="sp-list" id="sp-list"></ol>
+          <h3>Test tone</h3>
+          <div class="row-center wrap"><button class="btn small" id="sp-tone">🔊 Test tone</button><input type="range" id="sp-tone-f" aria-label="Test tone frequency" /> <b id="sp-tone-label"></b></div>
+          <p class="muted small">Use the peaks to find ringing feedback frequencies, check which notes a drum or room resonates at, or see the harmonics that give each instrument its sound. Press F to freeze.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRACTICE LOG ================= -->
+    <section class="tool" id="tool-log" role="tabpanel" data-tool="log" hidden>
+      <div class="tool-grid lg">
+        <div class="panel lg-timer">
+          <div class="lg-clock" id="lg-clock">00:00</div>
+          <div class="row-center wrap">
+            <button class="btn primary big" id="lg-start">▶ Start practising</button>
+            <button class="btn big" id="lg-save">✓ Finish &amp; log</button>
+          </div>
+          <div class="row-center wrap">
+            <select id="lg-cat" class="btn" aria-label="Category"></select>
+            <input type="text" id="lg-note" class="lg-input" placeholder="What did you work on? (optional)" maxlength="140" />
+          </div>
+          <div class="row-center wrap">
+            <label class="field inline">or add <input type="number" id="lg-min" min="1" max="600" class="lg-num" /> minutes</label>
+            <button class="btn small" id="lg-add">+ Add</button>
+          </div>
+          <div class="lg-goalrow">
+            <div class="lg-ringbox"><svg class="lg-ring" id="lg-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="lg-ring-bg"/><circle cx="60" cy="60" r="52" class="lg-ring-fg" transform="rotate(-90 60 60)"/></svg>
+            <div class="lg-today" id="lg-today"></div></div>
+            <div>
+              <p class="lg-streak" id="lg-streak"></p>
+              <label class="field inline">Daily goal <input type="number" id="lg-goal" min="1" max="600" class="lg-num" /> min</label>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Your last six months</h3>
+          <div class="lg-cal-wrap"><svg class="lg-cal" id="lg-cal" role="img" aria-label="Practice calendar"></svg></div>
+          <label class="check small"><input type="checkbox" id="lg-auto" /> count time spent in the Practice Room tools automatically</label>
+          <p class="muted small" id="lg-auto-out"></p>
+          <div id="lg-totals"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="row-center wrap" style="justify-content:space-between"><h3>Recent sessions</h3><button class="btn small" id="lg-csv">⬇ Export CSV</button></div>
+        <ul class="lg-list" id="lg-list"></ul>
       </div>
     </section>
   </main>

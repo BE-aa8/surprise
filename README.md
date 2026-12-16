@@ -22,7 +22,7 @@ A surprise website: a gift box that won't open on the first try, and behind it a
 
 ## 🎹 The Practice Room (`music.html`)
 
-A second page of fourteen genuinely useful music tools, grouped into Practice, Theory, Create and Utilities:
+A second page of nineteen genuinely useful music tools, grouped into Practice, Theory, Create and Utilities:
 
 - **Metronome**: tap tempo, per-beat accents, subdivisions (8ths, triplets, 16ths), four click sounds, and a speed trainer that raises the tempo every few bars.
 - **Tuner**: microphone pitch detection (YIN), a cents needle, instrument presets (guitar, bass, ukulele, violin…), reference tones and A4 calibration.
@@ -37,7 +37,14 @@ A second page of fourteen genuinely useful music tools, grouped into Practice, T
 - **Guitar Chords**: searches the whole neck for playable shapes of 22 chord types in five tunings, works out fingering and barres, and draws diagrams you can strum with a plucked-string synth. Star shapes to build a printable chord sheet.
 - **Transposer**: paste a song with chords over lyrics (or inline `[G]` ChordPro chords), shift it to any key with the alignment kept, simplify chords, find the best capo position, and see guitar shapes for every chord.
 - **Producer Toolbox**: delay and reverb times from BPM (straight, dotted, triplet), note ↔ frequency with a full chart, tempo ↔ pitch for resampling, and song length ↔ bars.
-- **Song Sketchpad**: write sections with chords, lengths, feel, drums and lyrics, then arrange them into a song and play it back with a live lyric sheet and automatic drum fills. Has a song library, chord-chart export, and share links that carry the whole song.
+- **Song Sketchpad**: write sections with chords, lengths, feel, drums and lyrics, then arrange them into a song and play it back with a live lyric sheet and automatic drum fills. Has a song library, chord-chart export, and share links that carry the whole song. Exports a MIDI file with chords, bass and drums.
+- **Melody Maker**: a piano roll that snaps to any scale, shows which notes fit the chord underneath, plays over your Progression Builder chords with a drum groove, generates melody ideas, and exports melody, chords and drums as a MIDI file.
+- **Fretboard Trainer**: "name that note" and "find every note" drills on guitar, bass or ukulele, with string and fret-range filters and an accuracy heatmap that brings up your weak spots more often.
+- **Singing Trainer**: a live pitch trace from the mic, with exercises (match the note, scales, arpeggios, intervals) you pass by holding each note in tune, plus a vocal-range finder that suggests your voice type.
+- **Spectrum Analyzer**: log-frequency spectrum with peak hold, a scrolling spectrogram and an oscilloscope, a top-peaks list with note names, and a test-tone generator.
+- **Practice Log**: a practice timer with categories and notes, a daily goal ring, streaks, a six-month calendar heatmap, 30-day totals, automatic tracking of time spent in each tool, and CSV export.
+
+The Drum Machine also exports MIDI.
 
 Plain HTML, CSS and JavaScript modules. No libraries, no build step, no image or audio files: every visual is drawn on canvas and every sound is made with the Web Audio API.
 

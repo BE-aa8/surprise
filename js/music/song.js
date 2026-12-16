@@ -3,7 +3,8 @@
 // and can be shared as a link or exported as a chord chart.
 import { keyChords, CHORDS, chordSymbol, noteName, prefersFlats, pc, romanFor } from './theory.js';
 import { piano, drum } from './synth.js';
-import { voice, chordStep, bassStep, grooveStep, GROOVES, STYLES } from './accomp.js';
+import { voice, chordStep, bassStep, grooveStep, GROOVES, STYLES, parseGroove } from './accomp.js';
+import { midiFile, downloadMidi, GM_DRUMS } from './midi.js';
 import { Clock, register } from './clock.js';
 import { audio } from '../audio.js';
 import { store, toast } from '../utils.js';
@@ -292,6 +293,34 @@ export function initSong() {
     a.href = URL.createObjectURL(new Blob([chart()], { type: 'text/plain' }));
     a.download = `${(song.title || 'song').replace(/[^\w\- ]+/g, '').trim() || 'song'}.txt`;
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  });
+  $('sg-midi').addEventListener('click', () => {
+    buildTimeline();
+    if (!timeline.length) { toast('🎼', 'Add some chords first!', null, 1600); return; }
+    const chords = [], bassN = [], drums = [];
+    const grid = (name) => parseGroove(GROOVES[name] || GROOVES.Pop);
+    for (const ev of timeline) {
+      const t = ev.start / 4, d = ev.len16 / 4;
+      ev.v.forEach((m) => chords.push({ t, d, m, v: 0.6 }));
+      if (ev.s.bass !== false) {
+        const r = 36 + pc(rootOf(ev.c));
+        // root on every beat-pair, fifth to lead into the next chord
+        for (let b = 0; b < d; b += 2) bassN.push({ t: t + b, d: Math.min(2, d - b) * 0.9, m: b + 2 >= d && d >= 4 ? r + 7 : r, v: 0.8 });
+      }
+      if (ev.s.groove && ev.s.groove !== 'None') {
+        for (let k = 0; k < ev.len16; k++) {
+          const g16 = ev.start + k, inSec = g16 - ev.secStart, toEnd = ev.secEnd - g16;
+          const useFill = ev.fillNext && toEnd <= 8;
+          const g = useFill ? grid('Fill') : grid(ev.s.groove), step = useFill ? 8 + (8 - toEnd) : inSec % 16;
+          for (const [id, row] of Object.entries(g)) if (row[step % 16]) drums.push({ t: g16 / 4, d: 0.25, m: GM_DRUMS[id] ?? 38, v: row[step % 16] === 2 ? 0.95 : 0.65 });
+        }
+      }
+    }
+    const tracks = [{ name: 'Chords', ch: 0, program: 0, notes: chords }];
+    if (bassN.length) tracks.push({ name: 'Bass', ch: 1, program: 33, notes: bassN });
+    if (drums.length) tracks.push({ name: 'Drums', ch: 9, notes: drums });
+    downloadMidi(midiFile({ bpm: song.bpm, tracks }), (song.title || 'song').replace(/[^\w\- ]+/g, '').trim() || 'song');
+    toast('💾', 'MIDI file saved with chords, bass and drums.', 'Open it in GarageBand, FL Studio, Ableton, MuseScore…', 3000);
   });
   $('sg-share').addEventListener('click', async () => {
     const { id, ...rest } = song; void id;

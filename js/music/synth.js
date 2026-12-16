@@ -205,3 +205,26 @@ export function strum(midis, when = 0, { up = false, spread = 0.028, vel = 0.8 }
   const order = up ? [...midis].reverse() : midis;
   order.forEach((m, i) => pluck(m, t + i * spread, vel * (0.85 + Math.random() * 0.15)));
 }
+
+/** Bright synth lead: two detuned saws through a plucky filter, with a touch of vibrato. */
+export function lead(midi, when = 0, dur = 0.4, vel = 0.8) {
+  const ac = audio(); if (!ac) return;
+  const t = T(when), f = mtof(midi);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.11 * vel, t + 0.012);
+  g.gain.setTargetAtTime(0.07 * vel, t + 0.05, 0.1);
+  g.gain.setTargetAtTime(0.0001, t + dur, 0.06);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 6;
+  lp.frequency.setValueAtTime(f * 8, t); lp.frequency.exponentialRampToValueAtTime(Math.max(600, f * 3), t + 0.25);
+  const vib = ac.createOscillator(); vib.frequency.value = 5.5;
+  const vg = ac.createGain(); vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(f * 0.006, t + 0.35);
+  vib.connect(vg);
+  for (const det of [-7, 7]) {
+    const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det;
+    vg.connect(o.frequency);
+    o.connect(lp); o.start(t); o.stop(t + dur + 0.5);
+  }
+  vib.start(t); vib.stop(t + dur + 0.5);
+  lp.connect(g); out(g, 0.25);
+}

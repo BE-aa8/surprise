@@ -2,6 +2,7 @@
 import { drum } from './synth.js';
 import { Clock, register } from './clock.js';
 import { store, toast } from '../utils.js';
+import { midiFile, downloadMidi, GM_DRUMS } from './midi.js';
 
 const TRACKS = [
   { id: 'kick', name: 'Kick', icon: '🥁' },
@@ -145,6 +146,18 @@ export function initDrums() {
     paintAll(); save(); presetSel.value = '';
     toast('🥁', `Loaded "${name}" into slot ${'ABCD'[slot]}`, null, 1800);
     if (!clock.running) start();
+  });
+  $('dm-midi').addEventListener('click', () => {
+    // four bars of the current slot, with swing baked in (as a small delay on off-beat 16ths)
+    const notes = [];
+    for (let bar = 0; bar < 4; bar++) for (const t of TRACKS) grid[t.id].forEach((v, s) => {
+      if (!v || muted.has(t.id)) return;
+      const sw = s % 2 ? (swing / 100) * 0.25 * 0.5 : 0;
+      notes.push({ t: bar * 4 + s / 4 + sw, d: 0.2, m: GM_DRUMS[t.id], v: v === 2 ? 1 : 0.65 });
+    });
+    if (!notes.length) { toast('🥁', 'The pattern is empty!', null, 1500); return; }
+    downloadMidi(midiFile({ bpm, tracks: [{ name: `Drums ${'ABCD'[slot]}`, ch: 9, notes }] }), `drums-${bpm}bpm`);
+    toast('💾', 'Saved 4 bars as a MIDI file', null, 1800);
   });
   $('dm-clear').addEventListener('click', () => { for (const t of TRACKS) grid[t.id].fill(0); paintAll(); save(); });
   $('dm-random').addEventListener('click', () => {

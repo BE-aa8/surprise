@@ -15,6 +15,11 @@ import { initCircle } from './circle.js';
 import { initGuitar } from './guitar.js';
 import { initTranspose } from './transpose.js';
 import { initToolbox } from './toolbox.js';
+import { initMelody } from './melody.js';
+import { initFretQuiz } from './fretquiz.js';
+import { initSing } from './sing.js';
+import { initSpectrum } from './spectrum.js';
+import { initLog, trackUsage } from './log.js';
 
 initSky();
 setMuted(false); // the main site's mute toggle shouldn't silence the instruments here
@@ -35,6 +40,11 @@ safe('circle', initCircle);
 safe('guitar', initGuitar);
 safe('transpose', initTranspose);
 safe('toolbox', initToolbox);
+safe('melody', initMelody);
+safe('fretboard', initFretQuiz);
+safe('sing', initSing);
+safe('spectrum', initSpectrum);
+safe('log', initLog);
 
 const tabs = [...document.querySelectorAll('.mp-tabs a')];
 const panels = [...document.querySelectorAll('.tool')];
@@ -56,6 +66,7 @@ function show(name) {
   });
   // keep the active tab visible in the scrolling tab strip on phones
   tabs.find((t) => t.dataset.tab === name)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  tools[name]?.refresh?.();
   document.title = `${tabs.find((t) => t.dataset.tab === name)?.textContent.trim().replace(/^\S+\s*/, '') || 'Music'} · The Practice Room`;
 }
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
@@ -65,7 +76,9 @@ show(location.hash.slice(1) || 'metronome');
 window.addEventListener('pointerdown', () => audio(), { once: true });
 
 window.addEventListener('keydown', (e) => {
-  if (e.target.closest('input[type=number], input[type=text], select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest('input[type=number], input[type=text], select, textarea')) return;
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z')) { if (tools[active]?.keys?.(e)) e.preventDefault(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === ' ' && !e.target.closest('button')) {
     e.preventDefault();
     audio();
@@ -79,3 +92,6 @@ window.addEventListener('keydown', (e) => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) for (const [name, t] of Object.entries(tools)) if (name !== 'tuner') t?.stop?.();
 });
+
+// Count minutes spent in each tool for the Practice Log (only while the page is visible).
+setInterval(() => { if (!document.hidden && active) trackUsage(active, 5); }, 5000);
