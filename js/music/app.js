@@ -10,6 +10,11 @@ import { initEar } from './ear.js';
 import { initLooper } from './looper.js';
 import { initSight } from './sight.js';
 import { initSong } from './song.js';
+import { initRhythm } from './rhythm.js';
+import { initCircle } from './circle.js';
+import { initGuitar } from './guitar.js';
+import { initTranspose } from './transpose.js';
+import { initToolbox } from './toolbox.js';
 
 initSky();
 setMuted(false); // the main site's mute toggle shouldn't silence the instruments here
@@ -25,6 +30,11 @@ safe('ear', initEar);
 safe('looper', initLooper);
 safe('sight', initSight);
 safe('song', initSong);
+safe('rhythm', initRhythm);
+safe('circle', initCircle);
+safe('guitar', initGuitar);
+safe('transpose', initTranspose);
+safe('toolbox', initToolbox);
 
 const tabs = [...document.querySelectorAll('.mp-tabs a')];
 const panels = [...document.querySelectorAll('.tool')];
@@ -44,6 +54,8 @@ function show(name) {
     t.classList.toggle('active', on);
     t.setAttribute('aria-selected', String(on));
   });
+  // keep the active tab visible in the scrolling tab strip on phones
+  tabs.find((t) => t.dataset.tab === name)?.scrollIntoView({ block: 'nearest', inline: 'center' });
   document.title = `${tabs.find((t) => t.dataset.tab === name)?.textContent.trim().replace(/^\S+\s*/, '') || 'Music'} · The Practice Room`;
 }
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));

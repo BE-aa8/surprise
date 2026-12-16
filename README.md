@@ -22,7 +22,7 @@ A surprise website: a gift box that won't open on the first try, and behind it a
 
 ## 🎹 The Practice Room (`music.html`)
 
-A second page of nine genuinely useful music tools:
+A second page of fourteen genuinely useful music tools, grouped into Practice, Theory, Create and Utilities:
 
 - **Metronome**: tap tempo, per-beat accents, subdivisions (8ths, triplets, 16ths), four click sounds, and a speed trainer that raises the tempo every few bars.
 - **Tuner**: microphone pitch detection (YIN), a cents needle, instrument presets (guitar, bass, ukulele, violin…), reference tones and A4 calibration.
@@ -32,6 +32,11 @@ A second page of nine genuinely useful music tools:
 - **Ear Trainer**: intervals and chord qualities, with song hints, a compare mode and per-item accuracy stats.
 - **Looper**: four tempo-synced tracks of microphone audio (captured sample-accurately with an AudioWorklet), keys, bass or drum pads. Includes count-in, quantise, overdub, undo, mute, volume, latency nudge, and export of two loops to an audio file.
 - **Sight Reading**: notes drawn on a real staff (treble, bass or grand), with key signatures, accidentals and ledger lines. Answer with letter keys, the piano, or by playing a real instrument into the mic. Has a 60-second challenge with best scores and a "notes to work on" list.
+- **Rhythm Trainer**: rhythms drawn in real notation (beams, flags, rests, dots, triplets) across five levels. Listen, then tap it back; each tap is graded to the millisecond and the trainer tells you if you rush or drag.
+- **Circle of Fifths**: a spinning, clickable wheel showing key signatures, scales, relative and parallel keys, playable diatonic chords and cadences, and a "walk the circle" demo.
+- **Guitar Chords**: searches the whole neck for playable shapes of 22 chord types in five tunings, works out fingering and barres, and draws diagrams you can strum with a plucked-string synth. Star shapes to build a printable chord sheet.
+- **Transposer**: paste a song with chords over lyrics (or inline `[G]` ChordPro chords), shift it to any key with the alignment kept, simplify chords, find the best capo position, and see guitar shapes for every chord.
+- **Producer Toolbox**: delay and reverb times from BPM (straight, dotted, triplet), note ↔ frequency with a full chart, tempo ↔ pitch for resampling, and song length ↔ bars.
 - **Song Sketchpad**: write sections with chords, lengths, feel, drums and lyrics, then arrange them into a song and play it back with a live lyric sheet and automatic drum fills. Has a song library, chord-chart export, and share links that carry the whole song.
 
 Plain HTML, CSS and JavaScript modules. No libraries, no build step, no image or audio files: every visual is drawn on canvas and every sound is made with the Web Audio API.

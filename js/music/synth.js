@@ -156,3 +156,52 @@ export function drum(name, when = 0, vel = 1) {
   const ac = audio(); if (!ac) return;
   DRUMS[name](T(when), vel);
 }
+
+// ---------- plucked string (Karplus–Strong), for guitar chords ----------
+const pluckCache = new Map();
+function pluckBuffer(midi) {
+  const ac = audio();
+  const key = `${midi}|${ac.sampleRate}`;
+  if (pluckCache.has(key)) return pluckCache.get(key);
+  const sr = ac.sampleRate, f = mtof(midi);
+  const N = Math.max(2, Math.round(sr / f));
+  const len = Math.floor(sr * 2.4);
+  const out = new Float32Array(len);
+  const ring = new Float32Array(N);
+  // a slightly low-passed noise burst sounds like a pick rather than a hiss
+  let prev = 0;
+  for (let i = 0; i < N; i++) { const n = Math.random() * 2 - 1; prev = prev * 0.45 + n * 0.55; ring[i] = prev; }
+  // brighter, longer-ringing for low strings; faster decay up high
+  const damp = 0.996 - Math.min(0.012, (midi - 40) * 0.00018);
+  let idx = 0;
+  for (let i = 0; i < len; i++) {
+    const next = (idx + 1) % N;
+    const v = ring[idx];
+    out[i] = v;
+    ring[idx] = damp * 0.5 * (v + ring[next]);
+    idx = next;
+  }
+  // gentle fade at the very end
+  for (let i = len - 2000; i < len; i++) out[i] *= (len - i) / 2000;
+  const buf = ac.createBuffer(1, len, sr);
+  buf.copyToChannel(out, 0);
+  pluckCache.set(key, buf);
+  return buf;
+}
+export function pluck(midi, when = 0, vel = 0.8, dur = 2.2) {
+  const ac = audio(); if (!ac) return;
+  const t = T(when);
+  const src = ac.createBufferSource(); src.buffer = pluckBuffer(midi);
+  const g = ac.createGain();
+  g.gain.setValueAtTime(0.5 * vel, t);
+  g.gain.setTargetAtTime(0.0001, t + dur, 0.08);
+  const body = ac.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 220; body.gain.value = 4; body.Q.value = 0.8;
+  src.connect(body).connect(g); out(g, 0.12);
+  src.start(t); src.stop(t + dur + 0.6);
+}
+/** Strum several notes, low to high (down) or high to low (up). */
+export function strum(midis, when = 0, { up = false, spread = 0.028, vel = 0.8 } = {}) {
+  const t = T(when);
+  const order = up ? [...midis].reverse() : midis;
+  order.forEach((m, i) => pluck(m, t + i * spread, vel * (0.85 + Math.random() * 0.15)));
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Practice Room · Music Tools</title>
-  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine, ear trainer, looper, sight-reading trainer and song sketchpad." />
+  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine, ear trainer, looper, sight-reading trainer, song sketchpad, rhythm trainer, circle of fifths, guitar chord finder, chord transposer and producer toolbox." />
   <meta name="theme-color" content="#0b0820" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,15 +25,28 @@
       <p>Real tools for making music. Everything runs in your browser, and your settings are saved.</p>
     </div>
     <nav class="mp-tabs" role="tablist" aria-label="Music tools">
-      <a role="tab" href="#metronome" data-tab="metronome"><i>⏱️</i>Metronome</a>
-      <a role="tab" href="#tuner" data-tab="tuner"><i>🎤</i>Tuner</a>
-      <a role="tab" href="#explorer" data-tab="explorer"><i>🎹</i>Chords &amp; Scales</a>
-      <a role="tab" href="#progression" data-tab="progression"><i>🎶</i>Progressions</a>
-      <a role="tab" href="#drums" data-tab="drums"><i>🥁</i>Drum Machine</a>
-      <a role="tab" href="#ear" data-tab="ear"><i>👂</i>Ear Trainer</a>
-      <a role="tab" href="#looper" data-tab="looper"><i>🔁</i>Looper</a>
-      <a role="tab" href="#sight" data-tab="sight"><i>🎼</i>Sight Reading</a>
-      <a role="tab" href="#song" data-tab="song"><i>📝</i>Song Sketchpad</a>
+      <div class="mp-group"><span>Practice</span>
+        <a role="tab" href="#metronome" data-tab="metronome"><i>⏱️</i>Metronome</a>
+        <a role="tab" href="#tuner" data-tab="tuner"><i>🎤</i>Tuner</a>
+        <a role="tab" href="#rhythm" data-tab="rhythm"><i>🥢</i>Rhythm Trainer</a>
+        <a role="tab" href="#ear" data-tab="ear"><i>👂</i>Ear Trainer</a>
+        <a role="tab" href="#sight" data-tab="sight"><i>🎼</i>Sight Reading</a>
+      </div>
+      <div class="mp-group"><span>Theory</span>
+        <a role="tab" href="#explorer" data-tab="explorer"><i>🎹</i>Chords &amp; Scales</a>
+        <a role="tab" href="#circle" data-tab="circle"><i>🎡</i>Circle of Fifths</a>
+        <a role="tab" href="#guitar" data-tab="guitar"><i>🎸</i>Guitar Chords</a>
+      </div>
+      <div class="mp-group"><span>Create</span>
+        <a role="tab" href="#progression" data-tab="progression"><i>🎶</i>Progressions</a>
+        <a role="tab" href="#drums" data-tab="drums"><i>🥁</i>Drum Machine</a>
+        <a role="tab" href="#looper" data-tab="looper"><i>🔁</i>Looper</a>
+        <a role="tab" href="#song" data-tab="song"><i>📝</i>Song Sketchpad</a>
+      </div>
+      <div class="mp-group"><span>Utilities</span>
+        <a role="tab" href="#transpose" data-tab="transpose"><i>🔀</i>Transposer</a>
+        <a role="tab" href="#toolbox" data-tab="toolbox"><i>🧰</i>Producer Toolbox</a>
+      </div>
     </nav>
   </header>
 
@@ -411,6 +424,149 @@
             <button class="btn small" id="sg-import">🎶 Import from Progressions</button>
           </div>
           <p class="muted small">Songs are saved in this browser. A share link carries the whole song (chords, feel and lyrics), so anyone who opens it gets their own copy.</p>
+        </div>
+      </div>
+    </section>
+    <!-- ================= RHYTHM TRAINER ================= -->
+    <section class="tool" id="tool-rhythm" role="tabpanel" data-tool="rhythm" hidden>
+      <div class="tool-grid">
+        <div class="panel">
+          <div class="row-center wrap">
+            <select id="rh-level" class="btn" aria-label="Level"></select>
+            <select id="rh-bars" class="btn" aria-label="Length"><option value="1">1 bar</option><option value="2">2 bars</option></select>
+            <label class="slider">tempo <input type="range" id="rh-bpm" min="50" max="140" /> <b id="rh-bpm-label"></b></label>
+          </div>
+          <div class="rh-staff"><svg id="rh-svg" role="img" aria-label="Rhythm to read"></svg></div>
+          <div class="row-center wrap">
+            <button class="btn big" id="rh-listen">👂 Listen</button>
+            <button class="btn primary big" id="rh-tap">👆 Tap it</button>
+            <button class="btn" id="rh-new">🎲 New rhythm</button>
+          </div>
+          <button class="rh-pad" id="rh-pad" aria-label="Tap pad">TAP</button>
+          <div class="rh-result" id="rh-result"></div>
+        </div>
+        <div class="panel">
+          <h3>How it works</h3>
+          <p class="small muted">You get one bar of count-in clicks, then tap each note (not the rests) while the metronome keeps time. Each tap is matched to its note and graded: <b class="ok">perfect</b> is within about 50 ms, and <b style="color:var(--gold)">good</b> within about 110 ms. The coloured lines under each note show whether you were early (left) or late (right).</p>
+          <p class="small muted">Count out loud: "1 &amp; 2 &amp;" for eighths, "1 e &amp; a" for sixteenths, "1 trip-let" for triplets.</p>
+          <h3>Your best scores</h3>
+          <div id="rh-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CIRCLE OF FIFTHS ================= -->
+    <section class="tool" id="tool-circle" role="tabpanel" data-tool="circle" hidden>
+      <div class="tool-grid circle">
+        <div class="panel cf-wrap">
+          <svg id="cf-svg" class="cf" role="img" aria-label="Circle of fifths"></svg>
+          <p class="muted small center">Outer ring: major keys. Inner ring: their relative minors. Clockwise adds a sharp; anticlockwise adds a flat. The highlighted slice and its neighbours hold all the main chords of the key.</p>
+          <label class="check"><input type="checkbox" id="cf-spin" /> spin the selected key to the top</label>
+        </div>
+        <div class="panel">
+          <div id="cf-info"></div>
+          <p class="mini-head">Chords in this key (click to hear)</p>
+          <div class="palette" id="cf-chords"></div>
+          <div class="row-center wrap">
+            <select id="cf-cadence" class="btn small" aria-label="Progression"></select>
+            <button class="btn small primary" id="cf-play-cad">▶ Play it</button>
+            <button class="btn small" id="cf-scale">🎹 Play the scale</button>
+            <button class="btn small" id="cf-walk">🎡 Walk the circle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GUITAR CHORDS ================= -->
+    <section class="tool" id="tool-guitar" role="tabpanel" data-tool="guitar" hidden>
+      <div class="panel">
+        <div class="roots" id="gt-roots"></div>
+        <div class="row-center wrap">
+          <select id="gt-type" class="btn" aria-label="Chord type"></select>
+          <select id="gt-tuning" class="btn" aria-label="Tuning"></select>
+          <label class="check"><input type="checkbox" id="gt-lefty" /> left-handed</label>
+        </div>
+        <h3 class="gt-title" id="gt-title"></h3>
+        <div class="gt-grid" id="gt-grid"></div>
+        <p class="muted small center">Shapes are found by searching the whole neck and ranked by how easy they are to play. Numbers are fingers (1 = index), and a bar across means a barre. Click a diagram to strum it, or Shift-click to pick each string. Pink dots are the root.</p>
+      </div>
+      <div class="panel gt-sheet">
+        <h3>My chord sheet <button class="btn small" id="gt-print">🖨 Print</button></h3>
+        <div class="gt-grid" id="gt-favs"></div>
+      </div>
+    </section>
+
+    <!-- ================= TRANSPOSER ================= -->
+    <section class="tool" id="tool-transpose" role="tabpanel" data-tool="transpose" hidden>
+      <div class="tool-grid tp">
+        <div class="panel">
+          <h3>Your song <span><button class="btn small" id="tp-sample">Example</button> <button class="btn small" id="tp-clear">Clear</button></span></h3>
+          <textarea id="tp-in" class="tp-text" spellcheck="false" rows="16" aria-label="Song with chords"></textarea>
+          <p class="muted small">Paste lyrics with chords on their own lines, or inline like <code>[G]word</code>. Section labels, lyrics and bar lines are left alone.</p>
+        </div>
+        <div class="panel">
+          <div class="tp-ctrl">
+            <button class="round" id="tp-down" aria-label="Down a semitone">−</button>
+            <div class="tp-semis"><b id="tp-semis">0</b><span>semitones</span></div>
+            <button class="round" id="tp-up" aria-label="Up a semitone">+</button>
+            <label class="field inline">to key <select id="tp-target"></select></label>
+            <button class="btn small" id="tp-reset">Reset</button>
+          </div>
+          <p class="tp-key" id="tp-key"></p>
+          <div class="row-center wrap">
+            <label class="field inline">Spelling <select id="tp-spell"><option value="auto">auto</option><option value="sharps">♯ sharps</option><option value="flats">♭ flats</option></select></label>
+            <label class="check"><input type="checkbox" id="tp-simple" /> simplify chords</label>
+            <label class="check"><input type="checkbox" id="tp-symbols" /> ♯/♭ symbols</label>
+          </div>
+          <pre class="tp-out" id="tp-out"></pre>
+          <div class="row-center"><button class="btn small" id="tp-copy">📋 Copy result</button></div>
+        </div>
+      </div>
+      <div class="panel tp-guitar">
+        <h3>Capo helper</h3>
+        <p class="muted small">Same sound, easier shapes. ★ means every chord becomes an easy open chord.</p>
+        <div class="tp-capos" id="tp-capo"></div>
+        <h3>Chords in this song</h3>
+        <div class="tp-chords" id="tp-chords"></div>
+      </div>
+    </section>
+
+    <!-- ================= TOOLBOX ================= -->
+    <section class="tool" id="tool-toolbox" role="tabpanel" data-tool="toolbox" hidden>
+      <div class="tb-grid">
+        <div class="panel">
+          <h3>⏱ Delay &amp; reverb times</h3>
+          <div class="row-center wrap"><label class="field inline">BPM <input type="number" id="tb-bpm" min="20" max="400" /></label><button class="btn small" id="tb-tap">👆 Tap</button></div>
+          <table class="tb-table" id="tb-table"></table>
+          <p class="muted small">Click any value to copy it.</p>
+          <ul class="tb-fx small" id="tb-fx"></ul>
+        </div>
+        <div class="panel">
+          <h3>🎯 Note ↔ frequency</h3>
+          <div class="row-center wrap">
+            <label class="field inline">Note or Hz <input type="text" id="tb-note" class="tb-in" placeholder="A4 or 440" /></label>
+            <label class="field inline">A4 = <input type="number" id="tb-a4" min="400" max="480" step="0.1" /></label>
+            <button class="btn small" id="tb-play">🔊 Play</button>
+          </div>
+          <div id="tb-note-out"></div>
+          <details id="tb-chart-wrap"><summary>Full frequency chart (Hz)</summary><div class="tb-chart-scroll"><table class="tb-chart" id="tb-chart"></table></div></details>
+        </div>
+        <div class="panel">
+          <h3>🎚 Tempo ↔ pitch</h3>
+          <p class="muted small">Speeding up a sample without time-stretching raises its pitch. Here's by how much.</p>
+          <div class="row-center wrap"><label class="field inline">From <input type="number" id="tb-from" min="1" step="0.01" /></label><label class="field inline">to <input type="number" id="tb-to" min="1" step="0.01" /> BPM</label></div>
+          <p id="tb-pitch-out"></p>
+          <div class="row-center wrap"><label class="field inline">Shift by <input type="number" id="tb-semis" min="-24" max="24" step="1" /> semitones</label></div>
+          <p id="tb-semis-out"></p>
+        </div>
+        <div class="panel">
+          <h3>📏 Song length</h3>
+          <div class="row-center wrap">
+            <label class="field inline">BPM <input type="number" id="tb-len-bpm" min="20" max="400" /></label>
+            <label class="field inline">beats/bar <input type="number" id="tb-beats" min="1" max="16" /></label>
+          </div>
+          <div class="row-center wrap"><label class="field inline"><input type="number" id="tb-bars" min="1" max="2000" /> bars =</label> <span id="tb-len-out"></span></div>
+          <div class="row-center wrap"><label class="field inline"><input type="number" id="tb-mins" min="0" max="60" /> min <input type="number" id="tb-secs" min="0" max="59" /> s =</label> <span id="tb-bars-out"></span></div>
         </div>
       </div>
     </section>
