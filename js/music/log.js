@@ -4,7 +4,7 @@ import { store, toast } from '../utils.js';
 import { chime } from '../audio.js';
 
 const CATS = ['🎸 Instrument', '🎤 Voice', '👂 Ear training', '📖 Reading', '🧠 Theory', '✍️ Songwriting', '🥁 Rhythm', '🎛️ Production', '🎵 Repertoire'];
-const TOOL_CAT = { metronome: '🥁 Rhythm', tuner: '🎸 Instrument', rhythm: '🥁 Rhythm', ear: '👂 Ear training', sight: '📖 Reading', explorer: '🧠 Theory', circle: '🧠 Theory', guitar: '🎸 Instrument', progression: '✍️ Songwriting', drums: '🎛️ Production', looper: '🎛️ Production', song: '✍️ Songwriting', melody: '✍️ Songwriting', fretboard: '🎸 Instrument', sing: '🎤 Voice' };
+const TOOL_CAT = { metronome: '🥁 Rhythm', tuner: '🎸 Instrument', rhythm: '🥁 Rhythm', ear: '👂 Ear training', sight: '📖 Reading', explorer: '🧠 Theory', circle: '🧠 Theory', guitar: '🎸 Instrument', progression: '✍️ Songwriting', drums: '🎛️ Production', looper: '🎛️ Production', song: '✍️ Songwriting', melody: '✍️ Songwriting', fretboard: '🎸 Instrument', sing: '🎤 Voice', poly: '🥁 Rhythm', drone: '🎸 Instrument', scales: '🧠 Theory', synth: '🎛️ Production', chordid: '👂 Ear training' };
 const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const fmt = (min) => (min > 0 && min < 1 ? `${Math.round(min * 60)}s` : min >= 60 ? `${Math.floor(min / 60)}h ${Math.round(min % 60)}m` : `${Math.round(min)}m`);
 

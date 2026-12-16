@@ -20,6 +20,11 @@ import { initFretQuiz } from './fretquiz.js';
 import { initSing } from './sing.js';
 import { initSpectrum } from './spectrum.js';
 import { initLog, trackUsage } from './log.js';
+import { initChordId } from './chordid.js';
+import { initScaleFinder } from './scalefinder.js';
+import { initPoly } from './poly.js';
+import { initDrone } from './drone.js';
+import { initSynthKb } from './synthkb.js';
 
 initSky();
 setMuted(false); // the main site's mute toggle shouldn't silence the instruments here
@@ -45,6 +50,11 @@ safe('fretboard', initFretQuiz);
 safe('sing', initSing);
 safe('spectrum', initSpectrum);
 safe('log', initLog);
+safe('chordid', initChordId);
+safe('scales', initScaleFinder);
+safe('poly', initPoly);
+safe('drone', initDrone);
+safe('synth', initSynthKb);
 
 const tabs = [...document.querySelectorAll('.mp-tabs a')];
 const panels = [...document.querySelectorAll('.tool')];
@@ -55,7 +65,7 @@ function show(name) {
   if (active && active !== name) {
     // Stop whatever was playing in the tool we're leaving — except the metronome,
     // which is handy to keep running while you use the other tools.
-    if (active !== 'metronome') tools[active]?.stop?.();
+    if (active !== 'metronome' && active !== 'drone') tools[active]?.stop?.();
   }
   active = name;
   panels.forEach((p) => { p.hidden = p.dataset.tool !== name; });

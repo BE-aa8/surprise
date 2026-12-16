@@ -22,7 +22,7 @@ A surprise website: a gift box that won't open on the first try, and behind it a
 
 ## 🎹 The Practice Room (`music.html`)
 
-A second page of nineteen genuinely useful music tools, grouped into Practice, Theory, Create and Utilities:
+A second page of twenty-four genuinely useful music tools, grouped into Practice, Theory, Create and Utilities:
 
 - **Metronome**: tap tempo, per-beat accents, subdivisions (8ths, triplets, 16ths), four click sounds, and a speed trainer that raises the tempo every few bars.
 - **Tuner**: microphone pitch detection (YIN), a cents needle, instrument presets (guitar, bass, ukulele, violin…), reference tones and A4 calibration.
@@ -43,6 +43,11 @@ A second page of nineteen genuinely useful music tools, grouped into Practice, T
 - **Singing Trainer**: a live pitch trace from the mic, with exercises (match the note, scales, arpeggios, intervals) you pass by holding each note in tune, plus a vocal-range finder that suggests your voice type.
 - **Spectrum Analyzer**: log-frequency spectrum with peak hold, a scrolling spectrogram and an oscilloscope, a top-peaks list with note names, and a test-tone generator.
 - **Practice Log**: a practice timer with categories and notes, a daily goal ring, streaks, a six-month calendar heatmap, 30-day totals, automatic tracking of time spent in each tool, and CSV export.
+- **Chord Detector**: listens through the mic (or to the page's own sound) and names the chord you're playing, including 7ths, sus chords and slash chords. It builds a chromagram from the spectrum and matches it to chord templates, keeps a history of chords, and estimates the key with Krumhansl–Kessler profiles.
+- **Scale Finder**: pick the notes of a riff or melody and see every scale and key that contains them, spelled correctly (one letter per degree), with the chords you can build and the chords that fit.
+- **Polyrhythm Trainer**: hear and see 3:2, 4:3, 5:4 and more as rotating circles and a shared grid, with spoken mnemonics and a two-handed tap test graded to the millisecond.
+- **Drone Generator**: a sustained drone (pure, strings, organ, synth pad or a plucked tanpura pattern) with an optional pure fifth, octave and third, plus a mic intonation meter that compares you with just-intonation intervals. It keeps playing while you use the other tools.
+- **Synth Keyboard**: a polyphonic subtractive synth with eight presets, ADSR, a resonant filter with its own envelope, vibrato, glide and echo; an arpeggiator with latch; a live oscilloscope; and a recorder that exports MIDI. Play it from the computer keyboard.
 
 The Drum Machine also exports MIDI.
 

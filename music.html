@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Practice Room · Music Tools</title>
-  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine, ear trainer, looper, sight-reading trainer, song sketchpad, rhythm trainer, circle of fifths, guitar chord finder, chord transposer, producer toolbox, melody maker with MIDI export, fretboard trainer, singing trainer, spectrum analyzer and practice log." />
+  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine, ear trainer, looper, sight-reading trainer, song sketchpad, rhythm trainer, circle of fifths, guitar chord finder, chord transposer, producer toolbox, melody maker with MIDI export, fretboard trainer, singing trainer, spectrum analyzer, practice log, chord detector, scale finder, polyrhythm trainer, drone generator and synth keyboard." />
   <meta name="theme-color" content="#0b0820" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -33,11 +33,14 @@
         <a role="tab" href="#sight" data-tab="sight"><i>🎼</i>Sight Reading</a>
         <a role="tab" href="#fretboard" data-tab="fretboard"><i>🎯</i>Fretboard Trainer</a>
         <a role="tab" href="#sing" data-tab="sing"><i>🎙️</i>Singing Trainer</a>
+        <a role="tab" href="#poly" data-tab="poly"><i>🔺</i>Polyrhythms</a>
+        <a role="tab" href="#drone" data-tab="drone"><i>🧘</i>Drone</a>
       </div>
       <div class="mp-group"><span>Theory</span>
         <a role="tab" href="#explorer" data-tab="explorer"><i>🎹</i>Chords &amp; Scales</a>
         <a role="tab" href="#circle" data-tab="circle"><i>🎡</i>Circle of Fifths</a>
         <a role="tab" href="#guitar" data-tab="guitar"><i>🎸</i>Guitar Chords</a>
+        <a role="tab" href="#scales" data-tab="scales"><i>🔎</i>Scale Finder</a>
       </div>
       <div class="mp-group"><span>Create</span>
         <a role="tab" href="#progression" data-tab="progression"><i>🎶</i>Progressions</a>
@@ -45,11 +48,13 @@
         <a role="tab" href="#looper" data-tab="looper"><i>🔁</i>Looper</a>
         <a role="tab" href="#song" data-tab="song"><i>📝</i>Song Sketchpad</a>
         <a role="tab" href="#melody" data-tab="melody"><i>✏️</i>Melody Maker</a>
+        <a role="tab" href="#synth" data-tab="synth"><i>🎛️</i>Synth Keyboard</a>
       </div>
       <div class="mp-group"><span>Utilities</span>
         <a role="tab" href="#transpose" data-tab="transpose"><i>🔀</i>Transposer</a>
         <a role="tab" href="#toolbox" data-tab="toolbox"><i>🧰</i>Producer Toolbox</a>
         <a role="tab" href="#spectrum" data-tab="spectrum"><i>📈</i>Spectrum Analyzer</a>
+        <a role="tab" href="#chordid" data-tab="chordid"><i>👂</i>Chord Detector</a>
         <a role="tab" href="#log" data-tab="log"><i>📅</i>Practice Log</a>
       </div>
     </nav>
@@ -724,6 +729,136 @@
       <div class="panel">
         <div class="row-center wrap" style="justify-content:space-between"><h3>Recent sessions</h3><button class="btn small" id="lg-csv">⬇ Export CSV</button></div>
         <ul class="lg-list" id="lg-list"></ul>
+      </div>
+    </section>
+
+    <!-- ================= CHORD DETECTOR ================= -->
+    <section class="tool" id="tool-chordid" role="tabpanel" data-tool="chordid" hidden>
+      <div class="tool-grid cd">
+        <div class="panel cd-main">
+          <div class="row-center wrap">
+            <button class="btn primary big" id="cd-start">🎤 Start listening</button>
+            <select id="cd-src" class="btn" aria-label="Source"><option value="mic">🎤 Microphone</option><option value="page">🔊 This page's sound</option></select>
+            <button class="btn" id="cd-demo">🎹 Play demo chords</button>
+          </div>
+          <div class="cd-name quiet" id="cd-name" aria-live="polite">–</div>
+          <p class="cd-sub" id="cd-bass"></p>
+          <p class="muted small cd-sub" id="cd-alt"></p>
+          <div class="cd-chroma" id="cd-chroma" aria-hidden="true"></div>
+          <label class="slider">sensitivity <input type="range" id="cd-sens" min="0" max="1" step="0.05" /></label>
+        </div>
+        <div class="panel">
+          <h3>What it heard</h3>
+          <div class="cd-hist" id="cd-hist"></div>
+          <p id="cd-key" class="small"></p>
+          <div class="row-center wrap"><button class="btn small" id="cd-copy">📋 Copy chords</button><button class="btn small ghost" id="cd-clear">🧹 Clear</button></div>
+          <p class="muted small">Strum or play a chord and let it ring. The bars show how much of each note the detector hears; the chord is whichever template fits those notes best. Works best with one instrument, clean tone and little background noise. Pick "this page's sound" and press "Play demo chords" to see it work without an instrument.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCALE FINDER ================= -->
+    <section class="tool" id="tool-scales" role="tabpanel" data-tool="scales" hidden>
+      <div class="panel">
+        <p class="mini-head">Which notes are you using? Click them on the piano or below.</p>
+        <div class="row-center wrap"><div class="fq-strings sf-notes" id="sf-notes"></div><label class="field inline">root <select id="sf-root"></select></label><button class="btn small ghost" id="sf-clear">🧹 Clear</button></div>
+        <div class="piano-wrap"><div id="sf-piano"></div></div>
+      </div>
+      <div class="tool-grid sf">
+        <div class="panel">
+          <h3>Scales &amp; keys that fit</h3>
+          <div class="sf-results" id="sf-results"></div>
+        </div>
+        <div class="panel">
+          <div id="sf-detail"></div>
+          <h3>Chords from your notes</h3>
+          <div class="row-center wrap sf-chords" id="sf-chords"></div>
+          <p class="muted small">Tip: figure out a song's key by picking out its melody or riff here. The first note you pick counts as the likely root, unless you choose one.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= POLYRHYTHMS ================= -->
+    <section class="tool" id="tool-poly" role="tabpanel" data-tool="poly" hidden>
+      <div class="panel">
+        <div class="row-center wrap">
+          <button class="btn primary big" id="pr2-play">▶ Play</button>
+          <label class="field inline">A <input type="number" id="pr2-a" min="1" max="9" class="lg-num" /></label>
+          <button class="btn small ghost" id="pr2-swap" title="Swap">⇄</button>
+          <label class="field inline">against B <input type="number" id="pr2-b" min="1" max="9" class="lg-num" /></label>
+          <label class="slider">B pulse <input type="range" id="pr2-bpm" min="30" max="160" /> <b id="pr2-bpm-label"></b></label>
+        </div>
+        <div class="row-center wrap" id="pr2-presets"></div>
+        <canvas class="pr2-canvas" id="pr2-canvas" aria-label="Polyrhythm circles"></canvas>
+        <div class="pr2-grid" id="pr2-grid"></div>
+        <p class="muted small" id="pr2-say" style="text-align:center"></p>
+        <div class="row-center wrap">
+          <label class="check"><input type="checkbox" id="pr2-mute-a" /> mute A</label>
+          <label class="check"><input type="checkbox" id="pr2-mute-b" /> mute B</label>
+          <button class="btn" id="pr2-tap">👐 Tap test</button>
+        </div>
+        <div class="pr2-pads"><button class="pr2-pad a" id="pr2-pad-a">A<small>F key</small></button><button class="pr2-pad b" id="pr2-pad-b">B<small>J key</small></button></div>
+        <div class="pr2-res" id="pr2-res"></div>
+        <p class="mini-head">Your best tap tests</p>
+        <div class="pr2-best" id="pr2-best"></div>
+      </div>
+    </section>
+
+    <!-- ================= DRONE ================= -->
+    <section class="tool" id="tool-drone" role="tabpanel" data-tool="drone" hidden>
+      <div class="tool-grid dr">
+        <div class="panel dr-main">
+          <div class="dr-ring" id="dr-ring"><b></b><span></span></div>
+          <div class="seg dr-roots" id="dr-roots"></div>
+          <div class="row-center wrap">
+            <button class="btn primary big" id="dr-play">▶ Start drone</button>
+            <select id="dr-sound" class="btn" aria-label="Sound"></select>
+            <select id="dr-oct" class="btn" aria-label="Octave"><option value="2">Low (octave 2)</option><option value="3">Middle (octave 3)</option><option value="4">High (octave 4)</option></select>
+          </div>
+          <div class="row-center wrap">
+            <label class="check"><input type="checkbox" id="dr-fifth" /> + fifth</label>
+            <label class="check"><input type="checkbox" id="dr-octave" /> + octave</label>
+            <select id="dr-third" class="btn" aria-label="Third"><option value="none">no third</option><option value="major">+ major 3rd</option><option value="minor">+ minor 3rd</option></select>
+            <label class="slider">volume <input type="range" id="dr-vol" min="0" max="1" step="0.01" /></label>
+            <label class="field inline">A4 = <input type="number" id="dr-a4" min="400" max="480" step="0.5" class="lg-num" /></label>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Intonation check</h3>
+          <button class="btn" id="dr-mic">🎤 Check my intonation</button>
+          <div class="dr-meter" id="dr-meter"><i></i></div>
+          <p class="dr-readout small" id="dr-readout"></p>
+          <p class="muted small">Play or sing long notes against the drone and listen for the "beating" (a wobble) to disappear. The meter compares you with pure intervals (like 3:2 for a fifth), which is what sounds sweetest over a drone. Equal-tempered thirds sit about 14¢ away from pure ones, so don't be surprised to see that. Keys C–B change the drone note (Shift for sharps).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SYNTH KEYBOARD ================= -->
+    <section class="tool" id="tool-synth" role="tabpanel" data-tool="synth" hidden>
+      <div class="panel">
+        <div class="row-center wrap">
+          <select id="sk-preset" class="btn" aria-label="Preset"><option value="">Custom</option></select>
+          <select id="sk-wave" class="btn" aria-label="Waveform"><option value="sine">∿ Sine</option><option value="triangle">△ Triangle</option><option value="sawtooth">⩘ Saw</option><option value="square">⊓ Square</option><option value="supersaw">⩘⩘ Supersaw</option><option value="organ">⛪ Organ</option></select>
+          <span class="sk-octbox"><button class="btn small" id="sk-oct-down">−</button> octave <b id="sk-oct"></b> <button class="btn small" id="sk-oct-up">+</button></span>
+          <canvas class="sk-scope" id="sk-scope" aria-hidden="true"></canvas>
+        </div>
+        <div class="sk-knobs" id="sk-knobs"></div>
+        <div class="row-center wrap sk-arp">
+          <label class="field inline">Arpeggiator <select id="sk-arp"><option value="off">off</option><option value="up">up</option><option value="down">down</option><option value="updown">up &amp; down</option><option value="random">random</option></select></label>
+          <select id="sk-arp-rate" class="btn" aria-label="Arp rate"><option value="2">1/8</option><option value="3">1/8 triplet</option><option value="4">1/16</option></select>
+          <select id="sk-arp-oct" class="btn" aria-label="Arp octaves"><option value="1">1 octave</option><option value="2">2 octaves</option><option value="3">3 octaves</option></select>
+          <label class="check"><input type="checkbox" id="sk-latch" /> latch</label>
+          <label class="field inline">BPM <input type="number" id="sk-bpm" min="40" max="240" class="lg-num" /></label>
+        </div>
+        <div class="piano-wrap"><div id="sk-piano"></div></div>
+        <p class="sk-held" id="sk-held"></p>
+        <div class="row-center wrap">
+          <button class="btn" id="sk-rec">⏺ Record</button>
+          <button class="btn" id="sk-playrec">▶ Play back</button>
+          <button class="btn" id="sk-midi">💾 Export MIDI</button>
+          <span class="muted small" id="sk-rec-info"></span>
+        </div>
+        <p class="muted small">Play with the mouse, touch, or your computer keyboard: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd>… is a piano row from C4, and <kbd>Z</kbd> / <kbd>X</kbd> shift the octave. Hold a chord with the arpeggiator on (or tick latch) to have it played as a pattern. Space starts and stops recording.</p>
       </div>
     </section>
   </main>
