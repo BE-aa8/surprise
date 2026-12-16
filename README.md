@@ -8,8 +8,13 @@ A surprise website: a gift box that won't open on the first try, and behind it a
 - **Madame Zoltra**: an extremely accurate fortune machine (48 fortunes).
 - **Moon Catcher**: an arcade game. Catch stars, dodge space rocks.
 - **Do Not Press The Button**: 15 different kinds of chaos.
+- **The Midnight Aquarium**: flocking fish (boids) you can feed and name-spot.
+- **Paint With Light**: a symmetry kaleidoscope with a robot painter and PNG export.
+- **The Cosmic Theremin**: a playable Web Audio theremin with a live waveform.
+- **A Tiny Winter**: a snow globe you grab and shake.
+- **Planet Workshop**: procedurally generated spinning planets with rings and moons.
 - **Finale**: a letter, with fireworks.
-- **17 achievements** and a few secrets (Konami code, type `mochi`, type `claude`).
+- **22 achievements** and a few secrets (Konami code, type `mochi`, type `claude`).
 
 Plain HTML, CSS and JavaScript modules. No libraries, no build step, no image or audio files: every visual is drawn on canvas and every sound is made with the Web Audio API.
 

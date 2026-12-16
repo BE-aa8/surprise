@@ -10,6 +10,11 @@ import { initFortune } from './fortune.js';
 import { initGame } from './game.js';
 import { initChaos } from './chaos.js';
 import { initFinale } from './finale.js';
+import { initAquarium } from './aquarium.js';
+import { initKaleido } from './kaleido.js';
+import { initTheremin } from './theremin.js';
+import { initSnowGlobe } from './snowglobe.js';
+import { initPlanet } from './planet.js';
 import { setMuted, isMuted, chime, audio } from './audio.js';
 import { celebrate } from './fx.js';
 import { toast, store } from './utils.js';
@@ -30,6 +35,11 @@ const mochi = safe('mochi', initMochi);
 safe('fortune', initFortune);
 safe('game', initGame);
 const chaos = safe('chaos', initChaos);
+safe('aquarium', initAquarium);
+safe('kaleido', initKaleido);
+safe('theremin', initTheremin);
+safe('snowglobe', initSnowGlobe);
+safe('planet', initPlanet);
 safe('finale', initFinale);
 
 // ---------- sound toggle ----------

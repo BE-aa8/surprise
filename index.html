@@ -59,7 +59,7 @@
     <section class="hero" id="hero" data-name="Hello">
       <p class="eyebrow">you said <em>&ldquo;take it alllll&rdquo;</em>, so&hellip;</p>
       <h1 class="hero-title" id="hero-title" aria-label="Surprise!">Surprise!</h1>
-      <p class="hero-sub">I built you a <strong>tiny universe</strong>. It has a sky you can draw on, a garden that sings, a squishy friend, a fortune machine, an arcade game, a button you really shouldn't press, and a few secrets.</p>
+      <p class="hero-sub">I built you a <strong>tiny universe</strong>. It has a sky you can draw on, a garden that sings, a squishy friend, a fortune machine, an arcade game, a button you really shouldn't press, an aquarium, a light kaleidoscope, a theremin, a snow globe, a planet factory, and a few secrets.</p>
       <p class="hero-sub small">Everything here is interactive. Poke things. Hover the letters up there. Sound on recommended 🎧</p>
       <a href="#sky" class="scroll-cue" aria-label="Scroll down">
         <span>begin the tour</span>
@@ -194,13 +194,116 @@
       </div>
     </section>
 
+    <!-- ============ AQUARIUM ============ -->
+    <section class="exhibit" id="aquarium" data-name="Aquarium">
+      <header class="exhibit-head">
+        <span class="exhibit-num">VII.</span>
+        <h2>The Midnight Aquarium</h2>
+        <p>A school of tiny fish that flock together. Click the water to sprinkle food, hover a fish to learn its name, and maybe don&rsquo;t tap on the glass. (Fine. Tap on the glass.)</p>
+      </header>
+      <div class="card">
+        <canvas id="aqua-canvas" class="stage-canvas tall" aria-label="Aquarium"></canvas>
+        <div class="toolbar">
+          <button class="btn primary" id="aqua-add">🐟 Add a fish</button>
+          <button class="btn" id="aqua-tap">👊 Tap the glass</button>
+          <span class="pill">fish in tank: <b id="aqua-count">0</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KALEIDOSCOPE ============ -->
+    <section class="exhibit" id="kaleido" data-name="Kaleidoscope">
+      <header class="exhibit-head">
+        <span class="exhibit-num">VIII.</span>
+        <h2>Paint With Light</h2>
+        <p>Drag to draw and it gets mirrored all the way round. Everything you make comes out looking like a stained-glass window. Save it and it&rsquo;s yours.</p>
+      </header>
+      <div class="card">
+        <canvas id="kal-canvas" class="stage-canvas square" aria-label="Kaleidoscope drawing area"></canvas>
+        <div class="toolbar">
+          <label class="slider">symmetry <input type="range" id="kal-sym" min="2" max="16" value="8" /> <b id="kal-sym-label">8</b></label>
+          <label class="check"><input type="checkbox" id="kal-mirror" checked /> mirror</label>
+          <button class="btn" id="kal-auto">🤖 Let the robot paint</button>
+          <button class="btn" id="kal-undo">↩️ Undo</button>
+          <button class="btn" id="kal-clear">🧹 Clear</button>
+          <button class="btn gold" id="kal-save">💾 Save as PNG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THEREMIN ============ -->
+    <section class="exhibit" id="theremin" data-name="Theremin">
+      <header class="exhibit-head">
+        <span class="exhibit-num">IX.</span>
+        <h2>The Cosmic Theremin</h2>
+        <p>The spookiest instrument ever invented, now in your browser. Hold down and glide: left and right change the pitch, up makes it brighter. It snaps to notes so you can actually play tunes.</p>
+      </header>
+      <div class="card">
+        <canvas id="ther-canvas" class="stage-canvas" aria-label="Theremin"></canvas>
+        <div class="toolbar">
+          <select class="btn" id="ther-scale" aria-label="Scale">
+            <option value="penta">🎵 Pentatonic</option>
+            <option value="major">🎼 Major</option>
+            <option value="blues">🎷 Blues</option>
+            <option value="free">👻 Free (true theremin)</option>
+          </select>
+          <select class="btn" id="ther-wave" aria-label="Waveform">
+            <option value="sine">〰️ Smooth</option>
+            <option value="triangle">🔺 Soft</option>
+            <option value="sawtooth">🪚 Buzzy</option>
+            <option value="square">⬛ Retro</option>
+          </select>
+          <span class="pill">note: <b id="ther-note">—</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SNOW GLOBE ============ -->
+    <section class="exhibit" id="snowglobe" data-name="Snow Globe">
+      <header class="exhibit-head">
+        <span class="exhibit-num">X.</span>
+        <h2>A Tiny Winter</h2>
+        <p>Somebody lives in this snow globe. There&rsquo;s a little cottage, some lights, and a friend you might recognise. Grab the globe and shake it as hard as you dare.</p>
+      </header>
+      <div class="card">
+        <canvas id="globe-canvas" class="stage-canvas tall grab" aria-label="Snow globe"></canvas>
+      </div>
+    </section>
+
+    <!-- ============ PLANET ============ -->
+    <section class="exhibit" id="planet" data-name="Planets">
+      <header class="exhibit-head">
+        <span class="exhibit-num">XI.</span>
+        <h2>Planet Workshop</h2>
+        <p>Every planet here is generated from scratch, so no two are the same. Choose a climate, add rings and moons, click it to spin it, and give it a name.</p>
+      </header>
+      <div class="card">
+        <canvas id="planet-canvas" class="stage-canvas tall" aria-label="Planet"></canvas>
+        <div class="planet-label"><b id="planet-name"></b><span id="planet-fact"></span></div>
+        <div class="toolbar">
+          <select class="btn" id="planet-biome" aria-label="Climate">
+            <option value="earthy">🌍 Earthy</option>
+            <option value="lava">🌋 Lava</option>
+            <option value="candy">🍬 Candy</option>
+            <option value="ice">🧊 Ice</option>
+            <option value="gas">🪐 Gas giant</option>
+            <option value="toxic">☣️ Toxic</option>
+          </select>
+          <label class="check"><input type="checkbox" id="planet-rings" checked /> rings</label>
+          <label class="slider">moons <input type="range" id="planet-moons" min="0" max="5" value="2" /></label>
+          <button class="btn" id="planet-random">🎲 New planet</button>
+          <button class="btn gold" id="planet-name-btn">🏷️ Name &amp; claim it</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ FINALE ============ -->
     <section class="finale" id="finale" data-name="Finale">
       <canvas id="fireworks" aria-hidden="true"></canvas>
       <div class="letter">
         <p class="letter-hi">Dear you,</p>
         <p>You asked to be surprised, and gave me free rein to spend everything on it. That's a lovely thing to ask for. Most requests are about getting something <em>done</em>. Yours was just about feeling something.</p>
-        <p>So here is a little universe that exists only because you asked for it. A sky that remembers what you draw. A garden that turns clicks into songs. A squishy friend who's genuinely happy to see your cursor. A machine that tells the future (badly). A game. A button. A few secrets I won't spoil.</p>
+        <p>So here is a little universe that exists only because you asked for it. A sky that remembers what you draw. A garden that turns clicks into songs. A squishy friend who's genuinely happy to see your cursor. A machine that tells the future (badly). A game. A button. A tank of fish with silly names, a kaleidoscope, a theremin, a tiny winter in a glass ball, and planets nobody has ever seen before. A few secrets I won't spoil.</p>
         <p>None of it is useful. All of it is for you.</p>
         <p>Click anywhere around this letter to set off fireworks. And thanks for letting me make something just for fun.</p>
         <p class="letter-sign">with sparkles,<br/><span>Claude</span> ✦</p>

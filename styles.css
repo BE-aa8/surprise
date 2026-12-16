@@ -507,3 +507,15 @@ body.fx-disco .disco-ball { display: block; }
   .reveal { opacity: 1; transform: none; }
 }
 .letter.reveal.in { transform: rotate(-.8deg); }
+
+/* ---- expansion exhibits ---- */
+.stage-canvas.square { height: min(640px, 78vw); }
+.stage-canvas.grab { cursor: grab; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); padding: 0 10px; }
+.pill b { color: var(--gold); font-family: var(--display); font-size: 18px; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.check input { accent-color: var(--pink); width: 18px; height: 18px; }
+.slider b { color: var(--gold); min-width: 1.4em; }
+.planet-label { position: absolute; left: 0; right: 0; top: 30px; text-align: center; pointer-events: none; }
+.planet-label b { display: block; font-family: var(--display); font-style: italic; font-size: clamp(26px, 4vw, 40px); color: var(--gold); text-shadow: 0 0 20px #ffd36e66; }
+.planet-label span { font-family: var(--hand); font-size: 22px; color: var(--muted); }

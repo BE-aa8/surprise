@@ -113,3 +113,7 @@ export function boom() {
 }
 
 function rand(a, b) { return a + Math.random() * (b - a); }
+
+/** The master bus (respects mute), for instruments that manage their own voices. */
+export function masterNode() { audio(); return master; }
+export function spaceNode() { audio(); return sendDelay; }
