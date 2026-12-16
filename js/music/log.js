@@ -3,8 +3,8 @@
 import { store, toast } from '../utils.js';
 import { chime } from '../audio.js';
 
-const CATS = ['🎸 Instrument', '🎤 Voice', '👂 Ear training', '📖 Reading', '🧠 Theory', '✍️ Songwriting', '🥁 Rhythm', '🎛️ Production', '🎵 Repertoire'];
-const TOOL_CAT = { metronome: '🥁 Rhythm', tuner: '🎸 Instrument', rhythm: '🥁 Rhythm', ear: '👂 Ear training', sight: '📖 Reading', explorer: '🧠 Theory', circle: '🧠 Theory', guitar: '🎸 Instrument', progression: '✍️ Songwriting', drums: '🎛️ Production', looper: '🎛️ Production', song: '✍️ Songwriting', melody: '✍️ Songwriting', fretboard: '🎸 Instrument', sing: '🎤 Voice', poly: '🥁 Rhythm', drone: '🎸 Instrument', scales: '🧠 Theory', synth: '🎛️ Production', chordid: '👂 Ear training' };
+const CATS = ['🧩 Routine', '🎸 Instrument', '🎤 Voice', '👂 Ear training', '📖 Reading', '🧠 Theory', '✍️ Songwriting', '🥁 Rhythm', '🎛️ Production', '🎵 Repertoire'];
+const TOOL_CAT = { metronome: '🥁 Rhythm', tuner: '🎸 Instrument', rhythm: '🥁 Rhythm', ear: '👂 Ear training', sight: '📖 Reading', explorer: '🧠 Theory', circle: '🧠 Theory', guitar: '🎸 Instrument', progression: '✍️ Songwriting', drums: '🎛️ Production', looper: '🎛️ Production', song: '✍️ Songwriting', melody: '✍️ Songwriting', fretboard: '🎸 Instrument', sing: '🎤 Voice', poly: '🥁 Rhythm', drone: '🎸 Instrument', scales: '🧠 Theory', synth: '🎛️ Production', chordid: '👂 Ear training', quiz: '🧠 Theory', jam: '🎵 Repertoire', player: '🎵 Repertoire' };
 const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const fmt = (min) => (min > 0 && min < 1 ? `${Math.round(min * 60)}s` : min >= 60 ? `${Math.floor(min / 60)}h ${Math.round(min % 60)}m` : `${Math.round(min)}m`);
 
@@ -21,13 +21,21 @@ export function trackUsage(tool, seconds) {
   store.set('usage', u);
 }
 
+let liveAdd = null;
+/** Add a finished session from another tool (e.g. the Practice Routine). */
+export function logSession(min, note = '') {
+  if (liveAdd) { liveAdd(min, '🧩 Routine', note); return; }
+  const st = store.get('log', { sessions: [] }); st.sessions ||= [];
+  st.sessions.push({ d: day(), at: Date.now(), min: Math.round(min * 10) / 10, cat: '🧩 Routine', note }); store.set('log', st);
+}
+
 export function initLog() {
   const $ = (id) => document.getElementById(id);
   const clockEl = $('lg-clock'), startBtn = $('lg-start'), catSel = $('lg-cat'), noteIn = $('lg-note'), saveBtn = $('lg-save');
   const goalIn = $('lg-goal'), ring = $('lg-ring'), todayEl = $('lg-today'), streakEl = $('lg-streak'), cal = $('lg-cal'), totals = $('lg-totals'), list = $('lg-list');
   const manualMin = $('lg-min'), manualAdd = $('lg-add'), autoIn = $('lg-auto'), autoOut = $('lg-auto-out'), csvBtn = $('lg-csv');
 
-  const st = Object.assign({ goal: 20, cat: CATS[0], auto: true, sessions: [], running: null }, store.get('log', {}));
+  const st = Object.assign({ goal: 20, cat: CATS[1], auto: true, sessions: [], running: null }, store.get('log', {}));
   const save = () => store.set('log', st);
   for (const c of CATS) { const o = document.createElement('option'); o.value = c; o.textContent = c; catSel.appendChild(o); }
   catSel.value = st.cat; goalIn.value = st.goal; autoIn.checked = st.auto;
@@ -66,6 +74,7 @@ export function initLog() {
     if (before < st.goal && minutesOn(day()) >= st.goal) { chime(72); toast('🏆', 'Daily goal reached!', `${fmt(minutesOn(day()))} today. ${streak()} day streak.`, 3500); }
     else toast('📝', `Logged ${fmt(min)} of ${cat.slice(3)}`, null, 1800);
   }
+  liveAdd = addSession;
   startBtn.addEventListener('click', toggle);
   saveBtn.addEventListener('click', finish);
   manualAdd.addEventListener('click', () => { const m = Number(manualMin.value); if (!(m > 0)) { toast('⏱️', 'Enter how many minutes you practised', null, 1600); return; } addSession(m, catSel.value, noteIn.value.trim()); noteIn.value = ''; manualMin.value = ''; });

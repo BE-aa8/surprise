@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Practice Room · Music Tools</title>
-  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine, ear trainer, looper, sight-reading trainer, song sketchpad, rhythm trainer, circle of fifths, guitar chord finder, chord transposer, producer toolbox, melody maker with MIDI export, fretboard trainer, singing trainer, spectrum analyzer, practice log, chord detector, scale finder, polyrhythm trainer, drone generator and synth keyboard." />
+  <meta name="description" content="Free music practice tools in your browser: metronome, tuner, chord & scale explorer, chord progression builder, drum machine, ear trainer, looper, sight-reading trainer, song sketchpad, rhythm trainer, circle of fifths, guitar chord finder, chord transposer, producer toolbox, melody maker with MIDI export, fretboard trainer, singing trainer, spectrum analyzer, practice log, chord detector, scale finder, polyrhythm trainer, drone generator, synth keyboard, practice player (slow down & loop songs), jam tracks, theory quiz and practice routines. Works with MIDI keyboards." />
   <meta name="theme-color" content="#0b0820" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎹</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,12 +35,15 @@
         <a role="tab" href="#sing" data-tab="sing"><i>🎙️</i>Singing Trainer</a>
         <a role="tab" href="#poly" data-tab="poly"><i>🔺</i>Polyrhythms</a>
         <a role="tab" href="#drone" data-tab="drone"><i>🧘</i>Drone</a>
+        <a role="tab" href="#jam" data-tab="jam"><i>🎷</i>Jam Tracks</a>
+        <a role="tab" href="#player" data-tab="player"><i>🐢</i>Practice Player</a>
       </div>
       <div class="mp-group"><span>Theory</span>
         <a role="tab" href="#explorer" data-tab="explorer"><i>🎹</i>Chords &amp; Scales</a>
         <a role="tab" href="#circle" data-tab="circle"><i>🎡</i>Circle of Fifths</a>
         <a role="tab" href="#guitar" data-tab="guitar"><i>🎸</i>Guitar Chords</a>
         <a role="tab" href="#scales" data-tab="scales"><i>🔎</i>Scale Finder</a>
+        <a role="tab" href="#quiz" data-tab="quiz"><i>🧠</i>Theory Quiz</a>
       </div>
       <div class="mp-group"><span>Create</span>
         <a role="tab" href="#progression" data-tab="progression"><i>🎶</i>Progressions</a>
@@ -55,6 +58,7 @@
         <a role="tab" href="#toolbox" data-tab="toolbox"><i>🧰</i>Producer Toolbox</a>
         <a role="tab" href="#spectrum" data-tab="spectrum"><i>📈</i>Spectrum Analyzer</a>
         <a role="tab" href="#chordid" data-tab="chordid"><i>👂</i>Chord Detector</a>
+        <a role="tab" href="#routine" data-tab="routine"><i>📋</i>Practice Routine</a>
         <a role="tab" href="#log" data-tab="log"><i>📅</i>Practice Log</a>
       </div>
     </nav>
@@ -335,6 +339,7 @@
           <div class="piano-wrap"><div id="sr-piano"></div></div>
           <div class="row-center wrap">
             <button class="btn" id="sr-mic">🎤 Answer by playing</button>
+            <button class="btn midi-btn" id="sr-midi-in"></button>
             <span class="muted small" id="sr-heard"></span>
             <button class="btn small" id="sr-hint">💡 Hint</button>
             <button class="btn small" id="sr-skip">New row ⟶</button>
@@ -839,6 +844,7 @@
         <div class="row-center wrap">
           <select id="sk-preset" class="btn" aria-label="Preset"><option value="">Custom</option></select>
           <select id="sk-wave" class="btn" aria-label="Waveform"><option value="sine">∿ Sine</option><option value="triangle">△ Triangle</option><option value="sawtooth">⩘ Saw</option><option value="square">⊓ Square</option><option value="supersaw">⩘⩘ Supersaw</option><option value="organ">⛪ Organ</option></select>
+          <button class="btn small midi-btn" id="sk-midi-in"></button>
           <span class="sk-octbox"><button class="btn small" id="sk-oct-down">−</button> octave <b id="sk-oct"></b> <button class="btn small" id="sk-oct-up">+</button></span>
           <canvas class="sk-scope" id="sk-scope" aria-hidden="true"></canvas>
         </div>
@@ -861,6 +867,115 @@
         <p class="muted small">Play with the mouse, touch, or your computer keyboard: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd>… is a piano row from C4, and <kbd>Z</kbd> / <kbd>X</kbd> shift the octave. Hold a chord with the arpeggiator on (or tick latch) to have it played as a pattern. Space starts and stops recording.</p>
       </div>
     </section>
+
+    <!-- ================= PRACTICE PLAYER ================= -->
+    <section class="tool" id="tool-player" role="tabpanel" data-tool="player" hidden>
+      <div class="panel">
+        <label class="pl-drop" id="pl-drop">
+          <input type="file" id="pl-file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" hidden />
+          <b>🎵 Drop a song here, or click to choose a file</b>
+          <span class="muted small">MP3, WAV, M4A, OGG… It stays on your device: nothing is uploaded.</span>
+        </label>
+        <div class="row-center"><button class="btn small ghost" id="pl-demo">or try a demo groove</button></div>
+      </div>
+      <div class="panel" id="pl-panel" hidden>
+        <div class="pl-head"><h3 id="pl-name"></h3><div class="pl-info"><span>Tempo: <span id="pl-bpm">…</span></span><span>Key: <span id="pl-key">…</span></span></div></div>
+        <canvas class="pl-wave" id="pl-wave" aria-label="Waveform: click to jump, drag to select a loop"></canvas>
+        <p class="muted small pl-time" id="pl-time"></p>
+        <div class="row-center wrap">
+          <button class="btn" id="pl-back">⏪ 5s</button>
+          <button class="btn primary big" id="pl-play">▶ Play</button>
+          <button class="btn" id="pl-fwd">5s ⏩</button>
+          <label class="slider">volume <input type="range" id="pl-vol" min="0" max="1" step="0.01" value="1" /></label>
+        </div>
+        <div class="row-center wrap">
+          <label class="slider">speed <input type="range" id="pl-speed" min="30" max="150" step="1" value="100" /> <b id="pl-speed-out">100%</b></label>
+          <button class="btn small" data-speed="50">50%</button><button class="btn small" data-speed="75">75%</button><button class="btn small" data-speed="100">100%</button>
+          <label class="check"><input type="checkbox" id="pl-keep" checked /> keep pitch</label>
+        </div>
+        <div class="row-center wrap">
+          <button class="btn" id="pl-a">[ Set A</button>
+          <button class="btn" id="pl-b">Set B ]</button>
+          <label class="check"><input type="checkbox" id="pl-loop" /> loop A–B</label>
+          <label class="check"><input type="checkbox" id="pl-ramp" /> speed up 5% each loop</label>
+          <button class="btn small ghost" id="pl-clear">clear loop</button>
+          <button class="btn small" id="pl-mark">📍 Marker</button>
+        </div>
+        <div class="row-center wrap" id="pl-markers"></div>
+        <p class="muted small">Drag across the waveform to loop a tricky passage, then slow it down until you can play it cleanly. Tick "speed up" to bring it back to full tempo gradually. Click a marker to loop from it to the next one (Shift-click deletes). Keys: Space play · ←/→ seek · [ ] set A/B · −/= speed · M marker. Turn "keep pitch" off for tape-style slowdown, which also lowers the key.</p>
+      </div>
+    </section>
+
+    <!-- ================= JAM TRACKS ================= -->
+    <section class="tool" id="tool-jam" role="tabpanel" data-tool="jam" hidden>
+      <div class="panel">
+        <div class="row-center wrap">
+          <button class="btn primary big" id="jm-play">▶ Play</button>
+          <select id="jm-style" class="btn" aria-label="Style"></select>
+          <label class="field inline">Key <select id="jm-key"></select></label>
+          <label class="slider">tempo <input type="range" id="jm-bpm" min="50" max="200" /> <b id="jm-bpm-label"></b></label>
+        </div>
+        <div class="row-center wrap">
+          <label class="check"><input type="checkbox" id="jm-drums" /> drums</label>
+          <label class="check"><input type="checkbox" id="jm-comp" /> chords</label>
+          <label class="check"><input type="checkbox" id="jm-bass" /> bass</label>
+        </div>
+        <div class="jm-now-row"><div class="jm-now" id="jm-now">–</div><div class="muted" id="jm-next"></div></div>
+        <div class="jm-bars" id="jm-bars"></div>
+      </div>
+      <div class="panel">
+        <div class="row-center wrap">
+          <span class="muted small">Solo with</span><select id="jm-scale" class="btn" aria-label="Scale"></select>
+          <div class="seg" id="jm-view"><button data-view="guitar">🎸 Guitar</button><button data-view="piano">🎹 Piano</button></div>
+        </div>
+        <p class="small" id="jm-tip"></p>
+        <div id="jm-fret"></div>
+        <div class="piano-wrap"><div id="jm-piano"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= THEORY QUIZ ================= -->
+    <section class="tool" id="tool-quiz" role="tabpanel" data-tool="quiz" hidden>
+      <div class="tool-grid qz">
+        <div class="panel qz-main">
+          <div class="fq-strings qz-cats" id="qz-cats"></div>
+          <p class="qz-q" id="qz-q"></p>
+          <p class="muted small" id="qz-sub"></p>
+          <svg class="qz-svg" id="qz-svg" hidden role="img" aria-label="Key signature"></svg>
+          <div class="qz-opts" id="qz-opts"></div>
+          <p class="qz-fb" id="qz-fb" aria-live="polite"></p>
+          <div id="qz-piano-wrap" hidden><div class="piano-wrap"><div id="qz-piano"></div></div></div>
+          <div class="row-center wrap"><button class="btn small" id="qz-skip">⏭ Skip</button><button class="btn small midi-btn" id="qz-midi"></button><span class="muted small" id="qz-score"></span></div>
+        </div>
+        <div class="panel">
+          <h3>Your accuracy</h3>
+          <div id="qz-stats"></div>
+          <p class="muted small">Keys 1–4 answer. Topics you get wrong come up more often, and every missed question comes back a few questions later.</p>
+          <button class="btn small ghost" id="qz-reset">🧹 Reset stats</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRACTICE ROUTINE ================= -->
+    <section class="tool" id="tool-routine" role="tabpanel" data-tool="routine" hidden>
+      <div class="panel rt-runpanel" id="rt-run" hidden>
+        <div class="lg-clock" id="rt-clock">0:00</div>
+        <p class="rt-now" id="rt-now"></p>
+        <div class="rt-prog"><i id="rt-bar"></i></div>
+        <p class="muted" id="rt-next"></p>
+        <div class="row-center wrap"><button class="btn" id="rt-go"></button><button class="btn" id="rt-skip">⏭ Next block</button><button class="btn ghost" id="rt-end">⏹ End</button></div>
+      </div>
+      <div class="panel">
+        <div class="row-center wrap" style="justify-content:space-between"><button class="btn primary big" id="rt-start">▶ Start routine</button><span class="muted" id="rt-total"></span></div>
+        <p class="mini-head">Start from a template</p>
+        <div class="row-center wrap" id="rt-templates"></div>
+        <p class="mini-head">Your routine</p>
+        <div class="rt-list" id="rt-list"></div>
+        <button class="btn small" id="rt-add">+ Add block</button>
+        <p class="muted small">The timer keeps running while you switch to other tools (look for the pill in the corner). A chime marks each new block, and the finished routine is added to your Practice Log.</p>
+      </div>
+    </section>
+    <a class="rt-pill" id="rt-pill" href="#routine" hidden></a>
   </main>
 
   <footer class="mp-foot">

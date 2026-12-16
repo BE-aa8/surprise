@@ -25,6 +25,10 @@ import { initScaleFinder } from './scalefinder.js';
 import { initPoly } from './poly.js';
 import { initDrone } from './drone.js';
 import { initSynthKb } from './synthkb.js';
+import { initPlayer } from './player.js';
+import { initJam } from './jam.js';
+import { initQuiz } from './quiz.js';
+import { initRoutine } from './routine.js';
 
 initSky();
 setMuted(false); // the main site's mute toggle shouldn't silence the instruments here
@@ -55,6 +59,10 @@ safe('scales', initScaleFinder);
 safe('poly', initPoly);
 safe('drone', initDrone);
 safe('synth', initSynthKb);
+safe('player', initPlayer);
+safe('jam', initJam);
+safe('quiz', initQuiz);
+safe('routine', initRoutine);
 
 const tabs = [...document.querySelectorAll('.mp-tabs a')];
 const panels = [...document.querySelectorAll('.tool')];
@@ -100,8 +108,17 @@ window.addEventListener('keydown', (e) => {
 
 // Hidden tabs throttle timers, which would make the clocks drift; stop cleanly instead.
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) for (const [name, t] of Object.entries(tools)) if (name !== 'tuner') t?.stop?.();
+  if (document.hidden) for (const [name, t] of Object.entries(tools)) if (!['tuner', 'player', 'drone'].includes(name)) t?.stop?.();
 });
 
 // Count minutes spent in each tool for the Practice Log (only while the page is visible).
-setInterval(() => { if (!document.hidden && active) trackUsage(active, 5); }, 5000);
+// (a running Practice Routine logs its own time, so don't count it twice)
+setInterval(() => { if (!document.hidden && active && !tools.routine?.running?.()) trackUsage(active, 5); }, 5000);
+
+// While a routine runs, show its countdown in a corner pill on every other tab.
+const pill = document.getElementById('rt-pill');
+setInterval(() => {
+  const on = tools.routine?.running?.() && active !== 'routine';
+  pill.hidden = !on;
+  if (on) pill.textContent = `⏱ ${tools.routine.summary()}`;
+}, 500);

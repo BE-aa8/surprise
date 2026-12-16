@@ -3,6 +3,7 @@
 import { audio } from '../audio.js';
 import { piano } from './synth.js';
 import { createPiano } from './instruments.js';
+import { listenMidi, midiButton } from './midiin.js';
 import { detectPitch } from './tuner.js';
 import { ftom, pc } from './theory.js';
 import { store, toast } from '../utils.js';
@@ -208,6 +209,8 @@ export function initSight() {
     b.addEventListener('click', () => { audio(); answer({ letter: i }); });
     lettersEl.appendChild(b);
   });
+  listenMidi((e) => { if (e.type === 'on' && $('sr-piano').offsetParent) { audio(); pianoUI.flash(e.note, 250); answer({ midi: e.note }); } });
+  midiButton($('sr-midi-in'));
   const pianoUI = createPiano($('sr-piano'), { lo: 36, hi: 84, sound: false, onPress: (m) => { audio(); answer({ midi: m }); } });
   // start the (scrollable) piano centred on middle C on small screens
   new ResizeObserver(() => { const w = $('sr-piano').parentElement; if (w.scrollWidth > w.clientWidth && !w.dataset.centred) { w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2; w.dataset.centred = 1; } }).observe($('sr-piano').parentElement);

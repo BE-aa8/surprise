@@ -22,7 +22,7 @@ A surprise website: a gift box that won't open on the first try, and behind it a
 
 ## 🎹 The Practice Room (`music.html`)
 
-A second page of twenty-four genuinely useful music tools, grouped into Practice, Theory, Create and Utilities:
+A second page of twenty-eight genuinely useful music tools, grouped into Practice, Theory, Create and Utilities:
 
 - **Metronome**: tap tempo, per-beat accents, subdivisions (8ths, triplets, 16ths), four click sounds, and a speed trainer that raises the tempo every few bars.
 - **Tuner**: microphone pitch detection (YIN), a cents needle, instrument presets (guitar, bass, ukulele, violin…), reference tones and A4 calibration.
@@ -48,6 +48,12 @@ A second page of twenty-four genuinely useful music tools, grouped into Practice
 - **Polyrhythm Trainer**: hear and see 3:2, 4:3, 5:4 and more as rotating circles and a shared grid, with spoken mnemonics and a two-handed tap test graded to the millisecond.
 - **Drone Generator**: a sustained drone (pure, strings, organ, synth pad or a plucked tanpura pattern) with an optional pure fifth, octave and third, plus a mic intonation meter that compares you with just-intonation intervals. It keeps playing while you use the other tools.
 - **Synth Keyboard**: a polyphonic subtractive synth with eight presets, ADSR, a resonant filter with its own envelope, vibrato, glide and echo; an arpeggiator with latch; a live oscilloscope; and a recorder that exports MIDI. Play it from the computer keyboard.
+- **Practice Player**: open any audio file (it never leaves your device), slow it down without changing pitch, loop a section by dragging across the waveform, speed up gradually each loop, drop markers, and get automatic tempo detection (onset envelope + autocorrelation) and key detection (FFT chromagram).
+- **Jam Tracks**: endless backing tracks in twelve styles (12-bar blues, jazz ii–V–I, funk, bossa nova, reggae, modal, metal…) in any key, with a chord chart, the scale to solo with on a fretboard or piano, and the current chord's tones lit up as target notes.
+- **Theory Quiz**: flash-card drills on key signatures (drawn on a staff), intervals, chord spelling (answer on the piano or a MIDI keyboard), scale degrees, relative keys and chord functions. Weak topics come up more often, and missed questions return a few questions later.
+- **Practice Routine**: build a timed practice plan or start from a template. Run it with a countdown, chimes and a shortcut to each block's tool; the timer keeps running in a corner pill while you work, and the finished routine goes into the Practice Log.
+
+**MIDI keyboards** work with the Synth Keyboard (velocity and sustain pedal), Sight Reading and the Theory Quiz.
 
 The Drum Machine also exports MIDI.
 

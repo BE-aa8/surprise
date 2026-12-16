@@ -6,6 +6,7 @@ import { mtof, midiName } from './theory.js';
 import { midiFile, downloadMidi } from './midi.js';
 import { audio, masterNode, spaceNode } from '../audio.js';
 import { store, toast } from '../utils.js';
+import { listenMidi, midiButton } from './midiin.js';
 
 const PRESETS = {
   'Warm pad': { wave: 'supersaw', attack: 0.6, decay: 0.8, sustain: 0.8, release: 1.4, cutoff: 1800, res: 2, env: 0.4, vib: 0.15, space: 0.5, glide: 0 },
@@ -159,6 +160,15 @@ export function initSynthKb() {
   window.addEventListener('keyup', (e) => { const k = e.key.toLowerCase(); const m = keyHeld.get(k); if (m != null) { keyHeld.delete(k); lift(m); } });
   window.addEventListener('blur', () => { for (const m of [...down]) lift(m); });
   octOut.textContent = st.oct;
+  // MIDI keyboard: velocity-sensitive, with the sustain pedal
+  let pedal = false; const pedalHeld = new Set();
+  listenMidi((e) => {
+    if (!pianoEl.offsetParent) return;
+    if (e.type === 'on') { pedalHeld.delete(e.note); if (st.arp !== 'off') press(e.note); else { audio(); down.add(e.note); noteOn(e.note, 0, 0.3 + e.vel * 0.7); pianoUI.keys.get(e.note)?.classList.add('down'); rec('on', e.note); paintHeld(); } }
+    else if (e.type === 'off') { if (pedal && st.arp === 'off') { pedalHeld.add(e.note); down.delete(e.note); pianoUI.keys.get(e.note)?.classList.remove('down'); rec('off', e.note); paintHeld(); } else lift(e.note); }
+    else if (e.type === 'sustain') { pedal = e.on; if (!pedal) { for (const m of pedalHeld) noteOff(m); pedalHeld.clear(); } }
+  });
+  midiButton($('sk-midi-in'));
   $('sk-oct-down').addEventListener('click', () => { st.oct = Math.max(-2, st.oct - 1); octOut.textContent = st.oct; save(); });
   $('sk-oct-up').addEventListener('click', () => { st.oct = Math.min(2, st.oct + 1); octOut.textContent = st.oct; save(); });
   function paintHeld() { const notes = [...(st.arp !== 'off' && st.latch ? latched : down)].sort((a, b) => a - b); held.textContent = notes.length ? notes.map((m) => midiName(m)).join(' ') : ''; }
